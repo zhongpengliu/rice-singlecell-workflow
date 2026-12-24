@@ -1,0 +1,288 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ============================================================
+# Step 8：SRA → 10x Multiome FASTQ
+#
+# 输入：
+#   metadata/Multiome_SRR_manifest.tsv
+#   sra/SRRxxxx/SRRxxxx.sra
+#
+# 输出：
+#   fastq/Sample_ID/GEX/SRR/
+#   fastq/Sample_ID/ATAC/SRR/
+#
+# GEX：
+#   150 + 150
+#   _1 → R1
+#   _2 → R2
+#
+# ATAC：
+#   50 + 50 + 8 + 24
+#   _1 → R1
+#   _2 → R2
+#   _3 → I1
+#   _4 → I2
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 8.1 参数
+# ------------------------------------------------------------
+
+ROOT="$HOME/rice_singlecell_atlas"
+
+MANIFEST="$ROOT/metadata/Multiome_SRR_manifest.tsv"
+SRA_DIR="$ROOT/sra"
+OUT_DIR="$ROOT/fastq"
+TMP_DIR="$ROOT/fastq_tmp"
+
+THREADS="${SLURM_CPUS_PER_TASK:-64}"
+
+mkdir -p "$OUT_DIR" "$TMP_DIR"
+
+
+# ------------------------------------------------------------
+# 8.2 逐个读取manifest中的129个SRR
+# ------------------------------------------------------------
+
+tail -n +2 "$MANIFEST" |
+while IFS=$'\t' read -r SAMPLE TISSUE STAGE MODALITY GSM SRR
+do
+
+    echo
+    echo "=================================================="
+    echo "Sample   : $SAMPLE"
+    echo "Modality : $MODALITY"
+    echo "GSM      : $GSM"
+    echo "SRR      : $SRR"
+    echo "=================================================="
+
+
+    SRA="$SRA_DIR/$SRR/$SRR.sra"
+
+    TMP="$TMP_DIR/$SRR"
+
+    OUT="$OUT_DIR/$SAMPLE/$MODALITY/$SRR"
+
+
+    # 已完成则跳过
+    if [[ -f "$OUT/.done" ]]; then
+        echo "[SKIP] 已完成：$SRR"
+        continue
+    fi
+
+
+    # 检查SRA文件
+    if [[ ! -s "$SRA" ]]; then
+        echo "[ERROR] 找不到：$SRA"
+        exit 1
+    fi
+
+
+    # 检查SRA是否完整
+    vdb-validate "$SRA"
+
+
+    rm -rf "$TMP" "$OUT"
+
+    mkdir -p "$TMP" "$OUT"
+
+
+
+    # ========================================================
+    # 8.3 GEX
+    #
+    # SRA：
+    #   _1 = 150 bp
+    #   _2 = 150 bp
+    #
+    # 转成：
+    #   R1
+    #   R2
+    # ========================================================
+
+    if [[ "$MODALITY" == "GEX" ]]; then
+
+        echo "[INFO] GEX：$SRR"
+
+        fasterq-dump \
+            "$SRA" \
+            --split-files \
+            -e "$THREADS" \
+            -t "$TMP" \
+            -O "$TMP"
+
+
+        F1="$TMP/${SRR}_1.fastq"
+        F2="$TMP/${SRR}_2.fastq"
+
+
+        [[ -s "$F1" ]] || {
+            echo "[ERROR] 缺少 $F1"
+            exit 1
+        }
+
+        [[ -s "$F2" ]] || {
+            echo "[ERROR] 缺少 $F2"
+            exit 1
+        }
+
+
+        # 检查第一条read长度
+        L1=$(awk 'NR==2{print length($0);exit}' "$F1")
+        L2=$(awk 'NR==2{print length($0);exit}' "$F2")
+
+        echo "[CHECK] GEX = $L1 / $L2 bp"
+
+        if [[ "$L1" != 150 || "$L2" != 150 ]]; then
+            echo "[ERROR] GEX read长度异常"
+            exit 1
+        fi
+
+
+        # 压缩并改成10x命名
+        pigz -p "$THREADS" -c "$F1" \
+            > "$OUT/${SAMPLE}_S1_L001_R1_001.fastq.gz"
+
+        pigz -p "$THREADS" -c "$F2" \
+            > "$OUT/${SAMPLE}_S1_L001_R2_001.fastq.gz"
+
+
+
+    # ========================================================
+    # 8.4 ATAC
+    #
+    # SRA：
+    #   _1 = 50 bp biological
+    #   _2 = 50 bp biological
+    #   _3 =  8 bp technical
+    #   _4 = 24 bp technical
+    #
+    # 转成：
+    #   _1 → R1
+    #   _2 → R2
+    #   _3 → I1
+    #   _4 → I2
+    #
+    # technical read必须保留。
+    # ========================================================
+
+    elif [[ "$MODALITY" == "ATAC" ]]; then
+
+        echo "[INFO] ATAC：$SRR"
+
+        fasterq-dump \
+            "$SRA" \
+            --include-technical \
+            --split-files \
+            -e "$THREADS" \
+            -t "$TMP" \
+            -O "$TMP"
+
+
+        F1="$TMP/${SRR}_1.fastq"
+        F2="$TMP/${SRR}_2.fastq"
+        F3="$TMP/${SRR}_3.fastq"
+        F4="$TMP/${SRR}_4.fastq"
+
+
+        for F in "$F1" "$F2" "$F3" "$F4"
+        do
+            [[ -s "$F" ]] || {
+                echo "[ERROR] 缺少 $F"
+                exit 1
+            }
+        done
+
+
+        # 检查read长度
+        L1=$(awk 'NR==2{print length($0);exit}' "$F1")
+        L2=$(awk 'NR==2{print length($0);exit}' "$F2")
+        L3=$(awk 'NR==2{print length($0);exit}' "$F3")
+        L4=$(awk 'NR==2{print length($0);exit}' "$F4")
+
+        echo "[CHECK] ATAC = $L1 / $L2 / $L3 / $L4 bp"
+
+
+        if [[ "$L1" != 50 || \
+              "$L2" != 50 || \
+              "$L3" != 8  || \
+              "$L4" != 24 ]]
+        then
+            echo "[ERROR] ATAC read结构异常"
+            exit 1
+        fi
+
+
+        # 50 bp genomic read 1
+        pigz -p "$THREADS" -c "$F1" \
+            > "$OUT/${SAMPLE}_S1_L001_R1_001.fastq.gz"
+
+        # 50 bp genomic read 2
+        pigz -p "$THREADS" -c "$F2" \
+            > "$OUT/${SAMPLE}_S1_L001_R2_001.fastq.gz"
+
+        # 8 bp index
+        pigz -p "$THREADS" -c "$F3" \
+            > "$OUT/${SAMPLE}_S1_L001_I1_001.fastq.gz"
+
+        # 24 bp barcode/index
+        pigz -p "$THREADS" -c "$F4" \
+            > "$OUT/${SAMPLE}_S1_L001_I2_001.fastq.gz"
+
+
+    else
+
+        echo "[ERROR] 未知Modality：$MODALITY"
+        exit 1
+
+    fi
+
+
+
+    # --------------------------------------------------------
+    # 8.5 检查压缩文件，并删除未压缩FASTQ
+    # ------------------------------------------------------------
+
+    gzip -t "$OUT"/*.fastq.gz
+
+    touch "$OUT/.done"
+
+    rm -rf "$TMP"
+
+    echo "[OK] $SRR"
+
+done
+
+
+
+# ------------------------------------------------------------
+# 8.6 最终统计
+# ------------------------------------------------------------
+
+echo
+echo "=================================================="
+echo "Step 8 完成情况"
+echo "=================================================="
+
+N_DONE=$(find "$OUT_DIR" -name '.done' | wc -l)
+N_FASTQ=$(find "$OUT_DIR" -name '*.fastq.gz' | wc -l)
+
+echo "完成SRR数  = $N_DONE"
+echo "FASTQ.gz数 = $N_FASTQ"
+
+echo
+echo "理论值："
+echo "31 GEX SRR  × 2 =  62"
+echo "98 ATAC SRR × 4 = 392"
+echo "总FASTQ          = 454"
+
+if [[ "$N_DONE" -eq 129 && "$N_FASTQ" -eq 454 ]]; then
+    echo
+    echo "[OK] 129个SRR全部转换完成"
+else
+    echo
+    echo "[WARNING] 尚未全部完成"
+fi
+

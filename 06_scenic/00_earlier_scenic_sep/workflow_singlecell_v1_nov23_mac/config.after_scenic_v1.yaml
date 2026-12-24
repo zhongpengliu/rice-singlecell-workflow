@@ -1,0 +1,96 @@
+# 项目位置由本配置文件所在目录确定。结果统一写到 result_dir 下。
+result_dir: results/after_scenic_from_scenic_v1
+# 按需要填写已有中间产物的绝对路径。留空表示读取当前运行的结果。
+# 例如 reuse_inputs: {rankings: /绝对路径/排名库.feather, combined_reference: /绝对路径/参考目录}
+# 下游专用配置。四个中间文件显式引用同一已完成批次。
+reuse_inputs:
+  metacell_loom: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/06_metacells/00-2.mc_mat_for_step1.loom
+  metadata: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/06_metacells/00-1.mc.metadata.csv
+  auc: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/10_aucell/03_metacells_regulon_AUC.csv
+  pairs: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/11_summary/04_regulon_TF_target_pairs.tsv
+container_bind: /public:/public
+
+inputs:
+  genome_fasta: /public/home/liuzhongpeng/rice_singlecell_atlas/reference/MSU7/MSU7/fasta/genome.fa
+  tss_gtf: /public/home/liuzhongpeng/rice_singlecell_atlas/reference/MSU7/MSU7/genes/genes.gtf.gz
+  msu7_gtf: /public/home/liuzhongpeng/rice_singlecell_atlas/reference/MSU7/raw/osa1_r7.all_models.gtf
+  rap_msu: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/MSU7_motif_inputs/04_MSU7_ID_mapping/RAP-MSU.txt.gz
+  cisbp_records: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/CISBP_3.10_rice/original/TF_Information_all_motifs_plus.txt
+  cisbp_pwm_dir: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/CISBP_3.10_rice/original/pwms_all_motifs
+  plant_meme: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/PlantTFDB_v5_rice/original/Osj_TF_binding_motifs.meme.gz
+  plant_info: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/PlantTFDB_v5_rice/original/Osj_TF_binding_motifs_information.txt
+  plant_tf_list: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/PlantTFDB_v5_rice/original/Osj_TF_list.txt.gz
+  seurat_rds: /public/home/liuzhongpeng/rice_singlecell_atlas/results/analysis_2026/step14_merge_replicates_author_arc_raw/annotated_list.rds
+
+outputs:
+  tss: 01_tss
+  cisbp_records: 02_cisbp/01_records
+  cisbp_mapping: 02_cisbp/02_mapping
+  cisbp_checked: 02_cisbp/03_checked
+  cisbp_final: 02_cisbp/04_final
+  plant_records: 03_planttfdb/01_records
+  plant_matrices: 03_planttfdb/02_matrices
+  plant_checked: 03_planttfdb/03_checked
+  plant_final: 03_planttfdb/04_final
+  combined_sources: 04_combined/01_sources
+  combined_matrices: 04_combined/02_matrices
+  combined_final: 04_combined/03_final
+  combined_validation: 04_combined/04_validation
+  rankings: 05_rankings
+  metacells: 06_metacells
+  grn: 07_grn
+  ctx: 08_ctx
+  regulon_export: 09_regulon_export
+  aucell: 10_aucell
+  summary: 11_summary
+
+  organ_rss: 13_after_scenic_v1/01_organ_RSS
+  coactivity: 13_after_scenic_v1/02_regulon_coactivity
+  cell_inputs: 13_after_scenic_v1/03_cell_counts
+  cell_activity: 13_after_scenic_v1/04_cell_activity
+  activity: 12_visualization/01_activity
+  network: 12_visualization/02_network
+
+software:
+  singularity: /public/home/liuzhongpeng/miniconda3/envs/singularity/bin/singularity
+  pyscenic_image: /public/home/liuzhongpeng/sif/aertslab-pyscenic-0.12.1.sif
+  rscript: /public/home/liuzhongpeng/.local/share/mamba/envs/singlecell/bin/Rscript
+  cistarget_python: /public/home/liuzhongpeng/.local/share/mamba/envs/create_cistarget_databases/bin/python
+  cistarget_tools: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/tools/create_cisTarget_databases
+
+parameters:
+  tss_flank: 3000
+  metacells:
+    reduction: pca
+    dims: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    k: 15
+    resolution: 50
+    min_cells: 10
+    cores: 3
+    min_detected_metacells: 5
+  grn:
+    workers: 16
+    threads_per_worker: 4
+    memory_per_worker: "30GB"
+    seed: 1
+  rankings:
+    threads: 24
+    seed: 42
+  ctx:
+    workers: 64
+  export_min_targets: 10
+  aucell:
+    workers: 64
+    seed: 1
+  metadata_columns:
+    sample: sample
+    cell_type: cell_type
+  organ_order: [Culm, Flag_Leaf, Leaf, Root, SAM, Tiller_Bud, SP, Spikelet]
+  heatmap_top_n: 30
+  boxplot_top_n: 6
+  network_regulon: null
+  network_label_limit: 50
+  # 单细胞评分沿用教学案例的基因集大小门槛；每批只在内存中展开这些细胞。
+  singlecell_min_members: 10
+  singlecell_batch_size: 256
+  singlecell_auc_fraction: 0.05

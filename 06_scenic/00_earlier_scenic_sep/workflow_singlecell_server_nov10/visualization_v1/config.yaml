@@ -1,0 +1,20 @@
+# 独立可视化版本：只读取已有结果，不重跑 GRN、ctx 或 AUCell。
+# 路径默认指向服务器；两个绘图步骤独立执行，输出目录存在时停止。
+inputs:
+  auc: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/10_aucell/03_metacells_regulon_AUC.csv
+  metadata: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/06_metacells/00-1.mc.metadata.csv
+  summary: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/11_summary/04_regulon_summary.tsv
+  pairs: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/11_summary/04_regulon_TF_target_pairs.tsv
+
+outputs:
+  activity: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/12_visualization/01_activity
+  network: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/12_visualization/02_network
+
+parameters:
+  organ_order: [Culm, Flag_Leaf, Leaf, Root, SAM, Tiller_Bud, SP, Spikelet]
+  heatmap_top_n: 30
+  boxplot_top_n: 6
+  # null：展示靶基因数最多的 regulon，仅用于查看结构，不代表最重要 TF。
+  # 如需指定，填写 summary 表 regulon 列中的完整名称，保留 (+) / (-)。
+  network_regulon: null
+  network_label_limit: 50

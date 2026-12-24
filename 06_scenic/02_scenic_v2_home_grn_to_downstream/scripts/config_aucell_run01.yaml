@@ -1,0 +1,24 @@
+inputs:
+  grn_loom: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/03_expression/01_metacells/05_expression_for_scenic.loom
+  ctx_regulons: /public/home/liuzhongpeng/scenic_v2_home/05_ctx/01_regulons_run01/run_01_seed42/02_ctx_regulons.tsv
+outputs:
+  # 新结果只写 HOME；不写入共享目录中空的 scenic_v2_stepbystep/06_aucell
+  aucell: /public/home/liuzhongpeng/scenic_v2_home/06_aucell/01_aucell_run01
+software:
+  singularity: /public/home/liuzhongpeng/miniconda3/envs/singularity/bin/singularity
+  pyscenic_image: /public/home/liuzhongpeng/sif/aertslab-pyscenic-0.12.1.sif
+parameters:
+  aucell:
+    num_workers: 64
+    # 与本轮 GRN/ctx 的 seed 42 对齐。v1 的 AUCell seed 是 1，因为 v1 的 GRN seed 也是 1。
+    seed: 42
+    run_tag: run_01_seed42
+provenance:
+  ctx_job: '77646'
+  adjacency_job: '77630'
+  adjacency_validation_job: '77644'
+  ctx_n_rows: 930
+  ctx_n_tfs: 133
+  original_project: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep
+  created_beijing: '2026-11-19T19:56:00'
+  notes: Scientific settings follow v1 AUCell and pySCENIC 0.12.1 — full ctx TSV, no GMT min-target prefilter, only --num_workers and --seed besides output. Resources are Fast 4h, 64 CPU, 490G. Outputs stay in HOME.

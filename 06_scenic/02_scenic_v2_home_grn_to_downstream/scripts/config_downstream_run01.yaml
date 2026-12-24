@@ -1,0 +1,45 @@
+inputs:
+  ctx_regulons: /public/home/liuzhongpeng/scenic_v2_home/05_ctx/01_regulons_run01/run_01_seed42/02_ctx_regulons.tsv
+  auc: /public/home/liuzhongpeng/scenic_v2_home/06_aucell/01_aucell_run01/run_01_seed42/03_metacells_regulon_AUC.csv
+  metadata: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/03_expression/01_metacells/02_metacell_metadata.tsv
+  # loom 仅作对照/预检，07 计算步骤不读取表达矩阵。
+  loom: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/03_expression/01_metacells/05_expression_for_scenic.loom
+  # 07-3 依赖 07-2 产物；07-1/07-2 本身只读 ctx。
+  summary: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/02_summary/run_01_seed42/04_regulon_summary.tsv
+  pairs: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/02_summary/run_01_seed42/04_regulon_TF_target_pairs.tsv
+outputs:
+  # 新结果只写 HOME；不写入共享目录中空的 scenic_v2_stepbystep/07_downstream
+  # 各子目录在作业运行时创建；若预定输出目录已存在则停止，不覆盖。
+  regulon_export: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/01_regulon_export
+  summary: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/02_summary
+  activity: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/03_visualization/run_01_seed42/01_activity
+  network: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/03_visualization/run_01_seed42/02_network
+  # 03_network_example 仅预留，第一批不创建、不提交：
+  # /public/home/liuzhongpeng/scenic_v2_home/07_downstream/03_visualization/run_01_seed42/03_network_example
+software:
+  singularity: /public/home/liuzhongpeng/miniconda3/envs/singularity/bin/singularity
+  pyscenic_image: /public/home/liuzhongpeng/sif/aertslab-pyscenic-0.12.1.sif
+  rscript: /public/home/liuzhongpeng/.local/share/mamba/envs/singlecell/bin/Rscript
+parameters:
+  export_min_targets: 10
+  gmt_description: Rice_CISBP310_PlantTFDBv5
+  run_tag: run_01_seed42
+  organ_order: [Culm, Flag_Leaf, Leaf, Root, SAM, Tiller_Bud, SP, Spikelet]
+  heatmap_top_n: 30
+  boxplot_top_n: 6
+  # null：按 n_targets 降序、名称升序取第一个，仅用于查看结构，不代表最重要 TF。
+  # 第一批不要写死示例 TF（例如 LOC-Os08g38220(+)）。
+  network_regulon: null
+  network_label_limit: 50
+  expected_n_metacells: 3520
+  expected_n_regulons: 133
+  expected_loom_md5: 5a03376d01a246271b1b708ad07b30cc
+provenance:
+  ctx_job: '77646'
+  aucell_job: '77654'
+  adjacency_job: '77630'
+  adjacency_validation_job: '77644'
+  seed_ref: 42
+  original_project: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep
+  created_beijing: '2026-11-19T20:45:00'
+  notes: Faithful v1 reproduction of regulon export, TF summary, organ-level activity plots, and the default max-set network. GMT/TXT keep regulons with at least 10 targets after load_signatures; summary and AUCell use the full ctx with no min-target prefilter. Metadata uses the v2 organ column; the v1 METACELL_ID regex is disabled. Outputs stay in HOME. Example-network job is reserved only and is not submitted in this batch.

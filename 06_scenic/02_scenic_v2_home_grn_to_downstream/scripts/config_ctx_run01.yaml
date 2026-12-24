@@ -1,0 +1,40 @@
+inputs:
+  grn_loom: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/03_expression/01_metacells/05_expression_for_scenic.loom
+  grn_tf_list: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/03_expression/01_metacells/06_grn_TF_list.txt
+  rankings: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/02_cistarget_db/05_rankings/RiceCombined.genes_vs_motifs.rankings.feather
+  annotations: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/02_cistarget_db/04_combined/03_final/motif_annotations.tbl
+  adjacencies: /public/home/liuzhongpeng/scenic_v2_home/04_grn/01_adjacencies_run01/run_01_seed42/adjacencies.tsv
+  combined_reference: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/02_cistarget_db/04_combined/03_final
+  motif_supported_tfs: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/02_cistarget_db/04_combined/03_final/motif_supported_TF_list.txt
+outputs:
+  # 新结果只写 HOME；不写入共享目录中空的 scenic_v2_stepbystep/05_ctx
+  ctx: /public/home/liuzhongpeng/scenic_v2_home/05_ctx/01_regulons_run01
+software:
+  singularity: /public/home/liuzhongpeng/miniconda3/envs/singularity/bin/singularity
+  pyscenic_image: /public/home/liuzhongpeng/sif/aertslab-pyscenic-0.12.1.sif
+parameters:
+  ctx:
+    mode: dask_multiprocessing
+    num_workers: 64
+    # 明确写出默认值，避免误把 0.5 的推断/转移注释滤掉（库中 10427 条为 0.5，29 条直接证据为 1.0）。
+    min_orthologous_identity: 0.0
+    max_similarity_fdr: 0.001
+    rank_threshold: 5000
+    auc_threshold: 0.05
+    nes_threshold: 3.0
+    thresholds: [0.75, 0.90]
+    top_n_targets: [50]
+    top_n_regulators: [5, 10, 50]
+    min_genes: 20
+    mask_dropouts: false
+    all_modules: false
+    no_pruning: false
+    run_tag: run_01_seed42
+    seed_ref: 42
+provenance:
+  adjacency_job: '77630'
+  adjacency_validation_job: '77644'
+  adjacency_n_edges: 16268607
+  original_project: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep
+  created_beijing: '2026-11-19T16:18:00'
+  notes: Scientific settings follow pySCENIC 0.12.1 defaults and v1 ctx (standard pruning, positive regulons only, no dropout masking, no prefilter). Resources are Fast 4h, 64 CPU, 490G. Outputs stay in HOME.

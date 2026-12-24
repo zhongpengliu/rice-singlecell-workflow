@@ -1,0 +1,176 @@
+result_dir: results/main_seed1
+reuse_inputs: {}
+container_bind: /public/home/liuzhongpeng:/public/home/liuzhongpeng:ro,/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2:/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2:rw,/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/inputs:/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/inputs:ro,/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/reference:/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/reference:ro,/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/resources:/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/resources:ro,/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/tools:/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/tools:ro,/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/modules:/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/modules:ro
+inputs:
+  genome_fasta: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/reference/MSU7/genome.fa
+  tss_gtf: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/reference/MSU7/genes.gtf.gz
+  msu7_gtf: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/reference/MSU7/osa1_r7.all_models.gtf
+  rap_msu: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/reference/MSU7/RAP-MSU.txt.gz
+  cisbp_records: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/resources/motifs/CISBP_3.10_rice/original/TF_Information_all_motifs_plus.txt
+  cisbp_pwm_dir: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/resources/motifs/CISBP_3.10_rice/original/pwms_all_motifs
+  plant_meme: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/resources/motifs/PlantTFDB_v5_rice/original/Osj_TF_binding_motifs.meme.gz
+  plant_info: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/resources/motifs/PlantTFDB_v5_rice/original/Osj_TF_binding_motifs_information.txt
+  plant_tf_list: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/resources/motifs/PlantTFDB_v5_rice/original/Osj_TF_list.txt.gz
+  seurat_rds: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/inputs/expression/annotated_list.rds
+outputs:
+  tss: 01_tss
+  cisbp_records: 02_cisbp/01_records
+  cisbp_mapping: 02_cisbp/02_mapping
+  cisbp_checked: 02_cisbp/03_checked
+  cisbp_final: 02_cisbp/04_final
+  plant_records: 03_planttfdb/01_records
+  plant_matrices: 03_planttfdb/02_matrices
+  plant_checked: 03_planttfdb/03_checked
+  plant_final: 03_planttfdb/04_final
+  combined_sources: 04_combined/01_sources
+  combined_matrices: 04_combined/02_matrices
+  combined_final: 04_combined/03_final
+  combined_validation: 04_combined/04_validation
+  rankings: 05_rankings
+  metacells: 06_metacells
+  grn: 07_grn
+  ctx: 08_ctx
+  regulon_export: 09_regulon_export
+  aucell: 10_aucell
+  summary: 11_summary
+  activity: 12_visualization/01_activity
+  network: 12_visualization/02_network
+  organ_rss: 13_after_scenic_v1/01_organ_RSS
+  coactivity: 13_after_scenic_v1/02_regulon_coactivity
+  cell_inputs: 13_after_scenic_v1/03_cell_counts
+  cell_activity: 13_after_scenic_v1/04_cell_activity
+  rstudio: 14_rstudio_unified
+  rankings_validation: 05_rankings_validation
+software:
+  singularity: /public/home/liuzhongpeng/miniconda3/envs/singularity/bin/singularity
+  pyscenic_image: /public/home/liuzhongpeng/sif/aertslab-pyscenic-0.12.1.sif
+  rscript: /public/home/liuzhongpeng/.local/share/mamba/envs/singlecell/bin/Rscript
+  cistarget_python: /public/home/liuzhongpeng/.local/share/mamba/envs/create_cistarget_databases/bin/python
+  cistarget_tools: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/tools/create_cisTarget_databases
+parameters:
+  tss_flank: 3000
+  metacells:
+    dims:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    min_cells: 10
+    cores: 3
+    min_detected_metacells: 5
+    target_cells: 30
+    seed: 1
+    pca_mode: recompute_RNA_logCP10k
+    min_local_metacells: 2
+    min_local_replicates: 2
+    min_gene_count: 1
+    min_tf_detected_metacells: 2
+  grn:
+    implementation: arboreto_multiprocessing
+    workers: 16
+    seed: 1
+    algorithm: GRNBoost2
+  rankings:
+    threads: 24
+    seed: 42
+    db_prefix: RiceCombined
+    compare_with: null
+    expression_check_loom: null
+  ctx:
+    workers: 64
+    rank_threshold: 5000
+    auc_threshold: 0.05
+    nes_threshold: 3.0
+    min_orthologous_identity: 0.0
+    max_similarity_fdr: 0.001
+    thresholds:
+    - 0.75
+    - 0.9
+    top_n_targets:
+    - 50
+    top_n_regulators:
+    - 5
+    - 10
+    - 50
+    min_genes: 20
+    mask_dropouts: false
+    all_modules: false
+    rho_threshold_fixed_by_pyscenic_cli: 0.03
+  aucell:
+    workers: 64
+    seed: 1
+    auc_fraction: 0.05
+    min_members: 1
+    noweights: true
+    normalize: false
+  metadata_columns:
+    sample: sample
+    cell_type: cell_type
+  organ_order:
+  - Culm
+  - Flag_Leaf
+  - Leaf
+  - Root
+  - SAM
+  - Tiller_Bud
+  - SP
+  - Spikelet
+  heatmap_top_n: 30
+  boxplot_top_n: 6
+  network_regulon: null
+  network_label_limit: 50
+  singlecell_batch_size: 256
+  export_min_members: 10
+  combined:
+    round_digits: 8
+    tolerance: 0.0001
+    near_threshold: 0.02
+    merge_mode: exact
+schema_version: 2
+project_root: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2
+run_id: rice_global_v2_seed1
+replicates:
+  mapping: docs/replicate_map.tsv
+  require_biological_confirmation: true
+baseline_readonly: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell
+slurm:
+  partition: Normal
+  cpus: 64
+  memory_gib: 490
+  hours: 12
+  seeds_authorized:
+  - 1
+runtime:
+  tmp: _scratch/tmp
+  container_tmp: _scratch/container_tmp
+  cache: _scratch/cache
+motif_sources:
+- key: CISBP_3.10
+  label: CIS-BP
+  output_key: cisbp_final
+  rank: 1
+- key: PlantTFDB_v5
+  label: PlantTFDB
+  output_key: plant_final
+  rank: 2
+analysis_design:
+  primary: global_GRN_then_celltype_activity
+  condition_column: null
+  contrasts: []
+  no_IFNB_or_control_in_rice_data: true

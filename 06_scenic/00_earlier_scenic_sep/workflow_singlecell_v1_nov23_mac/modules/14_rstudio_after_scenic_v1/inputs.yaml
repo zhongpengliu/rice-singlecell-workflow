@@ -1,0 +1,7 @@
+# 文件均来自同一批水稻数据。切换器官时，修改 organ 和想查看的 regulon。
+organ: Root
+regulon: LOC-Os02g47190(+)
+seurat_rds: /public/home/liuzhongpeng/rice_singlecell_atlas/results/analysis_2026/step14_merge_replicates_author_arc_raw/annotated_list.rds
+gmt: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/09_regulon_export/02_ctx.regulons.gmt
+regulon_summary: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/11_summary/04_regulon_summary.tsv
+output_root: /public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell/results/rstudio_after_scenic_v1

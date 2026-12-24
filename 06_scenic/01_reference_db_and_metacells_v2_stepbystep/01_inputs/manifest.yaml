@@ -1,0 +1,36 @@
+# scenic_v2_stepbystep 输入清单
+# 只记录已有绝对路径，不复制大文件。2026-11-17 核对通过。
+# 各类文件的用途、计数和注意事项见同目录 README.md。
+
+project_root: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep
+
+# 分析单元：在每个器官的每个细胞类型内聚 metacell，不沿用旧的器官级 loom
+analysis_unit: cell_type_within_organ_metacell
+
+inputs:
+  # 1. 参考基因组与注释（MSU7）：提取 TSS ±3 kb 序列，扫描 motif
+  genome_fasta: /public/home/liuzhongpeng/rice_singlecell_atlas/reference/MSU7/MSU7/fasta/genome.fa
+  tss_gtf: /public/home/liuzhongpeng/rice_singlecell_atlas/reference/MSU7/MSU7/genes/genes.gtf.gz          # 55,986 genes；提取 TSS 用这份
+  msu7_gtf: /public/home/liuzhongpeng/rice_singlecell_atlas/reference/MSU7/raw/osa1_r7.all_models.gtf     # 同一套注释的原始文本，核对 TF ID 用
+
+  # 2. RAP–MSU 对照表：把 Os01g... 转成 LOC_Os...
+  rap_msu: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/MSU7_motif_inputs/04_MSU7_ID_mapping/RAP-MSU.txt.gz
+
+  # 3. CIS-BP 3.10：motif 主来源（D 61 / I 13,884 / N 750）；建库时保留证据等级
+  cisbp_records: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/CISBP_3.10_rice/original/TF_Information_all_motifs_plus.txt
+  cisbp_pwm_dir: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/CISBP_3.10_rice/original/pwms_all_motifs
+
+  # 4. PlantTFDB v5：补充 motif（257 条跨物种转移，12 条水稻直接证据）+ 1,862 个 TF 基因名单
+  plant_meme: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/PlantTFDB_v5_rice/original/Osj_TF_binding_motifs.meme.gz
+  plant_info: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/PlantTFDB_v5_rice/original/Osj_TF_binding_motifs_information.txt
+  plant_tf_list: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/PlantTFDB_v5_rice/original/Osj_TF_list.txt.gz
+
+  # 5. Step14 表达数据：8 器官 × 2 重复，115,395 细胞，56 个器官×细胞类型组合
+  seurat_rds: /public/home/liuzhongpeng/rice_singlecell_atlas/results/analysis_2026/step14_merge_replicates_author_arc_raw/annotated_list.rds
+
+software:
+  singularity: /public/home/liuzhongpeng/miniconda3/envs/singularity/bin/singularity
+  pyscenic_image: /public/home/liuzhongpeng/sif/aertslab-pyscenic-0.12.1.sif
+  rscript: /public/home/liuzhongpeng/.local/share/mamba/envs/singlecell/bin/Rscript
+  cistarget_python: /public/home/liuzhongpeng/.local/share/mamba/envs/create_cistarget_databases/bin/python
+  cistarget_tools: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/tools/create_cisTarget_databases

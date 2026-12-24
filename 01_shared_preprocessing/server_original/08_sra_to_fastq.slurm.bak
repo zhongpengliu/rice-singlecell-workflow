@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+
+#SBATCH --job-name=rice_sra2fq
+#SBATCH -p Low
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH --cpus-per-task=64
+#SBATCH --mem=200G
+#SBATCH --time=10-00:00:00
+#SBATCH -o /public/home/liuzhongpeng/rice_singlecell_atlas/logs/sra2fastq.%j.out
+#SBATCH -e /public/home/liuzhongpeng/rice_singlecell_atlas/logs/sra2fastq.%j.err
+
+set -euo pipefail
+
+
+# ============================================================
+# Step 8：SRA → FASTQ
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 8.1 项目目录
+# ------------------------------------------------------------
+
+ROOT="/public/home/liuzhongpeng/rice_singlecell_atlas"
+
+cd "$ROOT"
+
+mkdir -p logs
+
+
+# ------------------------------------------------------------
+# 8.2 检查 micromamba
+# ------------------------------------------------------------
+
+MAMBA="$HOME/.local/bin/micromamba"
+
+"$MAMBA" --version
+
+
+# ------------------------------------------------------------
+# 8.3 检查 singlecell 环境中的软件
+# ------------------------------------------------------------
+
+"$MAMBA" run -n singlecell \
+    bash -c 'which fasterq-dump; which vdb-validate; which pigz'
+
+
+# ------------------------------------------------------------
+# 8.4 运行 SRA → FASTQ
+# ------------------------------------------------------------
+
+"$MAMBA" run -n singlecell \
+    bash "$ROOT/08_sra_to_fastq.sh"
+

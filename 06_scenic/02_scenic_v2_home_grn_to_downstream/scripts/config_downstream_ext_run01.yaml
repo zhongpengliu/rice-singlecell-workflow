@@ -1,0 +1,86 @@
+# scenic v2 08_downstream_ext run01 配置（仅审查稿，尚未部署到服务器）。
+# 参数来源见同包 PARAMETERS.md。数据集特异切值保持为空，禁止套用人类教学课阈值。
+
+inputs:
+  auc: /public/home/liuzhongpeng/scenic_v2_home/06_aucell/01_aucell_run01/run_01_seed42/03_metacells_regulon_AUC.csv
+  metadata: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/03_expression/01_metacells/02_metacell_metadata.tsv
+  # 仅作 regulon 名称对照，08 计算不读汇总内容。
+  summary: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/02_summary/run_01_seed42/04_regulon_summary.tsv
+
+outputs:
+  # 全部写 HOME。各子目录在作业运行时创建；若已存在则停止，不覆盖 07 或本模块已有结果。
+  ras_umap_pca: /public/home/liuzhongpeng/scenic_v2_home/08_downstream_ext/run_01_seed42/01_ras_umap_pca
+  variance_decomposition: /public/home/liuzhongpeng/scenic_v2_home/08_downstream_ext/run_01_seed42/02_variance_decomposition
+  rss: /public/home/liuzhongpeng/scenic_v2_home/08_downstream_ext/run_01_seed42/03_rss
+  csi_modules: /public/home/liuzhongpeng/scenic_v2_home/08_downstream_ext/run_01_seed42/04_csi_modules
+
+software:
+  rscript: /public/home/liuzhongpeng/.local/share/mamba/envs/singlecell/bin/Rscript
+
+parameters:
+  run_tag: run_01_seed42
+  expected_n_metacells: 3520
+  expected_n_regulons: 133
+  expected_n_unknown: 57
+  organ_order: [Culm, Flag_Leaf, Leaf, Root, SAM, Tiller_Bud, SP, Spikelet]
+  expected_organ_counts:
+    Culm: 601
+    Flag_Leaf: 134
+    Leaf: 412
+    Root: 964
+    SAM: 424
+    Tiller_Bud: 280
+    SP: 521
+    Spikelet: 184
+  # unknown 单列标签。若与非 unknown 的 cell_type 重名，脚本会停止。
+  unknown_label: Unknown
+
+  # --- 01 RAS-UMAP / PCA ---
+  # umap_metric: 教学课 03_ifnb_affected_cell_types.R 显式设置，并注明 correlation 效果最好。
+  umap_metric: correlation
+  # 以下为 Seurat::RunUMAP 默认值（教学课主调用未改这些；不用该脚本后半段 n.neighbors=500 / min.dist=0.05）。
+  umap_n_neighbors: 30
+  umap_min_dist: 0.3
+  umap_spread: 1.0
+  # Seurat::RunUMAP 的默认 seed.use=42，不是因为本轮 GRN 是 seed 42。
+  umap_seed: 42
+  # Seurat::RunPCA 默认 npcs=50；实际计算 min(50, n-1, p-1)。
+  pca_n_pcs: 50
+  # Seurat::ScaleData 默认 scale.max=10。
+  pca_scale_max: 10
+  # 作图点大小，仅显示，不是科学阈值。
+  scatter_point_size: 0.5
+
+  # --- 02 方差分解 ---
+  # 用户已确认：organ + cell_type，replicate 必须纳入计算。
+  # 方法来自参照 VarDecompose：加性随机截距，REML=TRUE。
+  # 配置中的 cell_type 在脚本里映射为 cell_type_group（unknown 单列）。
+  vd_vars: [organ, cell_type, replicate]
+  # 教学课调用时 cores=5。本数据只有 133 个 regulon，推荐 4。
+  vd_cores: 4
+
+  # --- 03 RSS ---
+  # 教学课 PlotRegulonRank 函数默认 topn=5，只用于图上标注，不是显著性筛选。
+  rss_rank_topn: 5
+  rss_cores: 4
+
+  # --- 04 CSI ---
+  # 切树高度 / 模块数：待确认。必须保持 null。禁止套用教学课 h=5。
+  csi_cut_h: null
+  csi_k: null
+  csi_cores: 4
+
+provenance:
+  ctx_job: '77646'
+  aucell_job: '77654'
+  adjacency_job: '77630'
+  adjacency_validation_job: '77644'
+  downstream07_export_job: '77660'
+  downstream07_summary_job: '77661'
+  seed_ref: 42
+  original_project: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep
+  created_beijing: '2026-12-02T00:40:00'
+  notes: >
+    Extended downstream on existing metacell RAS only. No single-cell projection,
+    no n_cells weighting, no TF-TF graph clustering, no overwrite of 07 or upstream
+    results, no seeds 43-51. CSI tree cutting left pending.

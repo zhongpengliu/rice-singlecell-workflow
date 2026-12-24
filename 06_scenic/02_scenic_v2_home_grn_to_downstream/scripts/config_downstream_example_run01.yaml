@@ -1,0 +1,37 @@
+inputs:
+  ctx_regulons: /public/home/liuzhongpeng/scenic_v2_home/05_ctx/01_regulons_run01/run_01_seed42/02_ctx_regulons.tsv
+  auc: /public/home/liuzhongpeng/scenic_v2_home/06_aucell/01_aucell_run01/run_01_seed42/03_metacells_regulon_AUC.csv
+  metadata: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/03_expression/01_metacells/02_metacell_metadata.tsv
+  loom: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/03_expression/01_metacells/05_expression_for_scenic.loom
+  summary: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/02_summary/run_01_seed42/04_regulon_summary.tsv
+  pairs: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/02_summary/run_01_seed42/04_regulon_TF_target_pairs.tsv
+outputs:
+  regulon_export: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/01_regulon_export
+  summary: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/02_summary
+  activity: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/03_visualization/run_01_seed42/01_activity
+  network: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/03_visualization/run_01_seed42/03_network_example
+software:
+  singularity: /public/home/liuzhongpeng/miniconda3/envs/singularity/bin/singularity
+  pyscenic_image: /public/home/liuzhongpeng/sif/aertslab-pyscenic-0.12.1.sif
+  rscript: /public/home/liuzhongpeng/.local/share/mamba/envs/singlecell/bin/Rscript
+parameters:
+  export_min_targets: 10
+  gmt_description: Rice_CISBP310_PlantTFDBv5
+  run_tag: run_01_seed42
+  organ_order: [Culm, Flag_Leaf, Leaf, Root, SAM, Tiller_Bud, SP, Spikelet]
+  heatmap_top_n: 30
+  boxplot_top_n: 6
+  network_regulon: "LOC-Os08g39830(+)"
+  network_label_limit: 50
+  expected_n_metacells: 3520
+  expected_n_regulons: 133
+  expected_loom_md5: 5a03376d01a246271b1b708ad07b30cc
+provenance:
+  ctx_job: '77646'
+  aucell_job: '77654'
+  adjacency_job: '77630'
+  adjacency_validation_job: '77644'
+  seed_ref: 42
+  original_project: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep
+  created_beijing: '2026-11-19T22:44:00'
+  notes: Authorized example network only. LOC-Os08g39830(+) has 13 signature members and the largest SD of organ mean AUC among the small-set candidates. Exploratory visualization, not significance. Reuse the unchanged existing v1-ported network runner; do not rerun upstream or other plots.

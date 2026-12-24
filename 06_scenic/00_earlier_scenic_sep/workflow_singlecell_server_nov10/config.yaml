@@ -1,0 +1,79 @@
+# 水稻 SCENIC 最终统一版；路径均写绝对路径，不读取外部环境变量覆盖。
+# inputs 只读取已有资料；新结果写入 outputs。改输入/重跑前请指定全新的输出目录。
+project_root: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell
+
+inputs:
+  genome_fasta: /public/home/liuzhongpeng/rice_singlecell_atlas/reference/MSU7/MSU7/fasta/genome.fa
+  tss_gtf: /public/home/liuzhongpeng/rice_singlecell_atlas/reference/MSU7/MSU7/genes/genes.gtf.gz
+  msu7_gtf: /public/home/liuzhongpeng/rice_singlecell_atlas/reference/MSU7/raw/osa1_r7.all_models.gtf
+  rap_msu: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/MSU7_motif_inputs/04_MSU7_ID_mapping/RAP-MSU.txt.gz
+  cisbp_records: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/CISBP_3.10_rice/original/TF_Information_all_motifs_plus.txt
+  cisbp_pwm_dir: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/CISBP_3.10_rice/original/pwms_all_motifs
+  plant_meme: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/PlantTFDB_v5_rice/original/Osj_TF_binding_motifs.meme.gz
+  plant_info: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/PlantTFDB_v5_rice/original/Osj_TF_binding_motifs_information.txt
+  plant_tf_list: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/reference/PlantTFDB_v5_rice/original/Osj_TF_list.txt.gz
+  seurat_rds: /public/home/liuzhongpeng/rice_singlecell_atlas/results/analysis_2026/step14_merge_replicates_author_arc_raw/annotated_list.rds
+
+  # 下列是后续模块的输入。完整新跑时默认指向本版前序输出；复用旧结果时改这里。
+  tss_fasta: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/01_tss/Rice_gene_tss.fasta
+  combined_reference: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/04_combined/03_final
+  rankings: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/05_rankings/RiceCombined.genes_vs_motifs.rankings.feather
+  metacell_loom: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/06_metacells/00-2.mc_mat_for_step1.loom
+  grn_tf_list: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/06_metacells/Rice_motif_supported_TFs.txt
+  grn_adjacencies: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/07_grn/01_GRNBoost2_adjacencies.tsv
+  ctx_regulons: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/08_ctx/02_ctx_regulons.tsv
+
+# 每个小步骤有自己的输出目录；存在时停止，不覆盖、不删除，也不自动跳过。
+outputs:
+  tss: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/01_tss
+  cisbp_records: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/02_cisbp/01_records
+  cisbp_mapping: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/02_cisbp/02_mapping
+  cisbp_checked: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/02_cisbp/03_checked
+  cisbp_final: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/02_cisbp/04_final
+  plant_records: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/03_planttfdb/01_records
+  plant_matrices: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/03_planttfdb/02_matrices
+  plant_checked: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/03_planttfdb/03_checked
+  plant_final: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/03_planttfdb/04_final
+  combined_sources: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/04_combined/01_sources
+  combined_matrices: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/04_combined/02_matrices
+  combined_final: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/04_combined/03_final
+  combined_validation: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/04_combined/04_validation
+  rankings: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/05_rankings
+  metacells: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/06_metacells
+  grn: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/07_grn
+  ctx: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/08_ctx
+  regulon_export: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/09_regulon_export
+  aucell: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/10_aucell
+  summary: /public/home/liuzhongpeng/rice_singlecell_atlas/workflow_singlecell/results/scenic_v1/11_summary
+
+software:
+  singularity: /public/home/liuzhongpeng/miniconda3/envs/singularity/bin/singularity
+  pyscenic_image: /public/home/liuzhongpeng/sif/aertslab-pyscenic-0.12.1.sif
+  rscript: /public/home/liuzhongpeng/.local/share/mamba/envs/singlecell/bin/Rscript
+  cistarget_python: /public/home/liuzhongpeng/.local/share/mamba/envs/create_cistarget_databases/bin/python
+  cistarget_tools: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_reproduce/tools/create_cisTarget_databases
+
+parameters:
+  tss_flank: 3000
+  metacells:
+    reduction: pca
+    dims: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    k: 15
+    resolution: 50
+    min_cells: 10
+    cores: 3
+    min_detected_metacells: 5
+  grn:
+    workers: 16
+    threads_per_worker: 4
+    memory_per_worker: "30GB"
+    seed: 1
+  rankings:
+    threads: 24
+    seed: 42
+  ctx:
+    workers: 64
+  export_min_targets: 10
+  aucell:
+    workers: 64
+    seed: 1

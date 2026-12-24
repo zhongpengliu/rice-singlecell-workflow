@@ -1,0 +1,2 @@
+# 主机侧配置读取；pySCENIC 继续使用已有 SIF。
+PyYAML>=6.0

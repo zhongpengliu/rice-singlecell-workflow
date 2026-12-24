@@ -1,0 +1,57 @@
+# CSI 切模块配置（审查稿，未部署、未提交）。
+# 与 config_downstream_ext_run01.yaml 分开：原配置的 csi_cut_h / csi_k 必须保持 null，
+# 作为 04_csi_modules（未切树）的记录。本作业读取已完成的 04 矩阵与 01 UMAP，
+# 写出新目录 05_csi_cut/，不覆盖 04_csi_modules/。
+# 推荐切法：h=6（与 k=4 等价），依据见同包 CSI_CUT_PROPOSAL.md。
+# 禁止套用教学课 h=5。零方差 regulon 不进树、不进模块。
+
+inputs:
+  auc: /public/home/liuzhongpeng/scenic_v2_home/06_aucell/01_aucell_run01/run_01_seed42/03_metacells_regulon_AUC.csv
+  metadata: /public/home/liuzhongpeng/rice_singlecell_atlas/scenic_v2_stepbystep/03_expression/01_metacells/02_metacell_metadata.tsv
+  summary: /public/home/liuzhongpeng/scenic_v2_home/07_downstream/02_summary/run_01_seed42/04_regulon_summary.tsv
+  csi_matrix: /public/home/liuzhongpeng/scenic_v2_home/08_downstream_ext/run_01_seed42/04_csi_modules/csi_matrix.csv
+  hclust_merge_heights: /public/home/liuzhongpeng/scenic_v2_home/08_downstream_ext/run_01_seed42/04_csi_modules/hclust_merge_heights.tsv
+  hclust_leaf_order: /public/home/liuzhongpeng/scenic_v2_home/08_downstream_ext/run_01_seed42/04_csi_modules/hclust_leaf_order.txt
+  embeddings_umap: /public/home/liuzhongpeng/scenic_v2_home/08_downstream_ext/run_01_seed42/01_ras_umap_pca/embeddings_umap.csv
+
+outputs:
+  csi_cut: /public/home/liuzhongpeng/scenic_v2_home/08_downstream_ext/run_01_seed42/05_csi_cut
+
+software:
+  rscript: /public/home/liuzhongpeng/.local/share/mamba/envs/singlecell/bin/Rscript
+
+parameters:
+  run_tag: run_01_seed42
+  expected_n_metacells: 3520
+  expected_n_regulons: 133
+  expected_n_unknown: 57
+  organ_order: [Culm, Flag_Leaf, Leaf, Root, SAM, Tiller_Bud, SP, Spikelet]
+  expected_organ_counts:
+    Culm: 601
+    Flag_Leaf: 134
+    Leaf: 412
+    Root: 964
+    SAM: 424
+    Tiller_Bud: 280
+    SP: 521
+    Spikelet: 184
+  unknown_label: Unknown
+  scatter_point_size: 0.5
+
+  # 数据驱动切法（在 04 已写出的 131 叶树上核实）：
+  # 最大合并高度跳变 5.444139 -> 6.674022（gap=1.2299）。
+  # h=6 落在该间隙中，与 k=4 得到同一划分：模块大小 49, 37, 26, 19。
+  # 不用教学课 h=5（在本树上等价于 k=9，落在较小间隙 4.917->5.213）。
+  csi_cut_h: 6.0
+  csi_k: 4
+  csi_cores: 4
+
+provenance:
+  csi_modules_job: '87011'
+  umap_pca_job: '87009'
+  seed_ref: 42
+  created_beijing: '2026-12-02T01:30:00'
+  notes: >
+    CSI cut into a new directory only. Does not overwrite 04_csi_modules or other
+    finished 08 outputs. No Hallmark/JASPAR enrichment, no tutorial h=5,
+    no single-cell projection, no seeds 43-51, no TF-TF graph clustering.

@@ -1,0 +1,102 @@
+# ============================================================
+# 本仓库只保存脚本、配置和分析说明，不保存数据文件和结果。
+# ============================================================
+
+# 整理时的原始拷贝（不上传）
+_raw/
+
+# R / Seurat / Python 对象和单细胞数据格式
+*.rds
+*.Rds
+*.RDS
+*.RData
+*.rda
+*.loom
+*.h5
+*.hdf5
+*.h5ad
+*.mtx
+*.mtx.gz
+
+# 测序原始数据和比对文件
+*.sra
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+sra/
+fastq/
+*.bam
+*.bai
+*.cram
+
+# 参考基因组、注释和 motif / cisTarget 数据库
+*.fa
+*.fa.gz
+*.fasta
+*.fasta.gz
+*.fna
+*.gtf
+*.gtf.gz
+*.gff
+*.gff3
+*.feather
+*.cb
+
+# 压缩包和大型输出
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.gz
+*.bz2
+*.7z
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# 运行产生的结果和日志目录
+results/
+logs/
+_scratch/
+_archive/
+cache/
+
+# 运行环境
+.venv/
+venv/
+env/
+envs/
+.conda/
+*.sif
+*.simg
+renv/library/
+packrat/lib*/
+
+# 密钥和凭据（仓库里不应出现）
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.netrc
+
+# Python / R 运行残留
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.Rhistory
+*.Rapp.history
+.Rproj.user/
+
+# 系统和编辑器临时文件
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.tmp
+*~
