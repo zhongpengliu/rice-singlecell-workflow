@@ -1,0 +1,4 @@
+gsm	geo_title	role	protein	dna_cultivar	biosample	sra_experiment	sra_run	control_gsm	peak_file	peak_bytes	peak_rows
+GSM8241617	SYZ1	experiment	OsWRKY11-Halo	Nipponbare	SAMN41115889	SRX24397765	SRR28835044	GSM8241619	GSE266156_19673-2-SYZ1_vs_19673-2-DZZ.peaks.xls.gz	325240	15980
+GSM8241618	SYZ2	experiment	OsWRKY11-Halo	Nipponbare	SAMN41115888	SRX24397766	SRR28835043	GSM8241619	GSE266156_19673-2-SYZ2_vs_19673-2-DZZ.peaks.xls.gz	435732	21447
+GSM8241619	DZZ	control	GFP-Halo	Nipponbare	SAMN41115887	SRX24397767	SRR28835042	.	.	.	.

@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# 用法：bash 00_environment/07_new_version.sh workflow_scenic_v2
+# 在同级新目录准备独立源码。检查新目录的 README.md 和 pixi.lock 后再手动安装。
+set -euo pipefail
+if (( $# != 1 )) || [[ ! $1 =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]]; then
+    echo "请给出同级新目录名，例如 bash 00_environment/07_new_version.sh workflow_scenic_v2" >&2
+    exit 2
+fi
+cd -P "$(dirname "$0")/.."
+target="../$1"
+if [[ -e "$target" || -L "$target" ]]; then
+    echo "$target 已存在，请换新名称。原目录未改动。" >&2
+    exit 1
+fi
+
+# 只复制下列源码和模拟输入。以后扩充项目时，在这里补充需要带走的文件。
+files=(
+    .gitattributes .gitignore README.md pixi.toml pixi.lock
+    00_environment/{README.md,01_install_pixi.sh,02_init_pixi.md,02_init_pixi.sh}
+    00_environment/03_{base.md,install_base.sh,test_base.sh}
+    00_environment/04_{database.md,install_database.sh,install_database_tools.sh,test_database.sh}
+    00_environment/05_{pyscenic.md,install_pyscenic.sh,test_pyscenic.sh}
+    00_environment/06_{r.md,install_r.sh,install_scopeloomr.sh,test_r.sh}
+    00_environment/07_{management.md,status.sh,check_updates.sh,new_version.sh,test.sh}
+    01_reference/README.md
+    01_reference/docs/{08_reference,08_rice_experiments,09_GSE299004,10_GSE299004_controls}.md
+    01_reference/docs/{11_gene_protein_ids,12_GSE266156,13_GSE207402,14_rice_cold_regulome}.md
+    01_reference/docs/15_msu7_models_repeats.md
+    01_reference/scripts/{08,09,10,11,12,13,14,15}_download.py
+    01_reference/scripts/check_{reference,dap,controls,ids,wrky11,gse207402,cold,msu7}.py
+    01_reference/scripts/{reference_common,geo_download}.py
+    01_reference/tables/{08_jaspar_core,08_rice_evidence,08_GSE299004_rice}.tsv
+    01_reference/tables/{09_GSE299004_samples,10_GSE299004_controls,10_GSE299004_sample_controls}.tsv
+    01_reference/tables/{11_jaspar_ids,12_GSE266156_samples,13_GSE207402_samples,14_rice_cold_regulome}.tsv
+    02_database/README.md
+    02_database/docs/{16_msu7_annotation,17_tf_ids,18_promoters,19_motifs,20_motif_selection,21_clusterbuster,22_motif_annotations,23_cistarget,24_database_validation}.md
+    02_database/scripts/{16_standardize,check_annotation,msu7_inputs}.py
+    02_database/scripts/{17_tf_ids,check_tf_ids,tf_inputs}.py
+    02_database/scripts/{18_extract_promoters,check_promoters}.py
+    02_database/scripts/{19_standardize_motifs,check_motifs,motif_inputs}.py
+    02_database/scripts/{20_select_motifs,check_motif_selection,selection_inputs}.py
+    02_database/scripts/{21_convert_clusterbuster,check_clusterbuster}.py
+    02_database/scripts/{22_build_motif_annotations,check_motif_annotations}.py
+    02_database/scripts/{23_build_cistarget,23_filter_cistarget,check_cistarget,check_cistarget_score}.py
+    02_database/scripts/{24_prepare_tf_lists,24_test_pyscenic_ctx,check_database_validation}.py
+    02_database/tables/20_pbm_samples.tsv
+    03_expression/README.md
+    03_expression/docs/{25_single_cell,26_metacells,27_gene_filter,28_normalization}.md
+    03_expression/scripts/{25_prepare_expression,check_expression}.R
+    03_expression/scripts/{26_build_metacells,check_metacells}.R
+    03_expression/scripts/{27_filter_genes,check_gene_filter}.R
+    03_expression/scripts/{28_normalize_metacells,check_normalization}.R
+    03_expression/docs/29_loom.md
+    03_expression/scripts/{29_export_loom.R,check_loom.R,check_loom_reader.py}
+    04_network/README.md
+    04_network/docs/{30_tfs,31_grnboost2,32_ctx,33_aucell,34_regulons}.md
+    04_network/scripts/{30_prepare_tfs,check_tfs,31_grnboost2,check_grn}.py
+    04_network/scripts/{read_regulons,33_score_aucell,check_aucell,34_export_regulons,check_regulons}.py
+    04_network/docs/ctx.md
+    04_network/scripts/{run_ctx,check_ctx,check_experimental_support}.py
+    05_tests/README.md
+    05_tests/network/make_downstream_example.py
+    05_tests/expression/{make_example,make_metacell_example,make_gene_filter_example,make_normalization_example}.R
+    05_tests/database/{check_database.py,genes.fa,motifs.txt,motifs/motif_A.cb,motifs/motif_B.cb}
+    05_tests/pyscenic/{check_result.py,make_example.py,motifs.tbl,tfs.txt}
+    05_tests/r/{check_loom.py,test_r.R}
+    06_downstream/README.md
+    06_downstream/docs/{35_organ_activity,36_network,37_embedding,38_variance,39_rss}.md
+    06_downstream/docs/{40_csi,41_modules,42_importance,43_correlations,44_pair}.md
+    06_downstream/scripts/{io,expression_io,figures}.R
+    06_downstream/scripts/{35_organ_activity,check_organ_activity,36_network,check_network}.R
+    06_downstream/scripts/{37_embedding,check_embedding,38_variance,check_variance}.R
+    06_downstream/scripts/{39_rss,check_rss,40_csi,check_csi,41_modules,check_modules}.R
+    06_downstream/scripts/{42_importance.py,check_importance.R,43_correlations.R,check_correlations.py}
+    06_downstream/scripts/{44_pair.R,check_pair.py}
+)
+for file in "${files[@]}"; do
+    if [[ ! -f "$file" || ! -r "$file" || -L "$file" ]]; then
+        echo "请先检查源码文件 $file。新目录尚未创建。" >&2
+        exit 1
+    fi
+done
+mkdir "$target"
+cp -p --parents "${files[@]}" "$target/"
+echo "已准备 $target/。尚未安装或更新软件。"

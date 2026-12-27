@@ -1,10 +1,14 @@
 # 水稻单细胞多组学分析流程：从公共数据下载到 SCENIC 下游结果
 
-本仓库整理水稻单细胞多组学项目的分析代码和说明，范围从下载公共数据 [GEO GSE232863](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE232863)（BioProject [PRJNA974167](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA974167)，论文 *A single-cell multiomics atlas of rice organs*）开始，经过共用前处理（Step 1–12）、第一轮自己的质控和手动注释（Step 13–18）、9 月 14 日改用作者细胞和作者注释的重跑（`analysis_2026`，Step 13、14、14B、19），一直到 pySCENIC 的 metacell 表达矩阵、GRN、cisTarget（ctx）、AUCell 和下游分析。
+**[新版 SCENIC · 从 Pixi 安装到调控子分析](06_scenic/04_workflow_scenic_pixi/README.md)**
+
+在 Linux x86_64 上复现本次流程，请进入 `06_scenic/04_workflow_scenic_pixi/`。这里有 01–44 步的脚本、独立复检、使用说明和[小型示例](06_scenic/04_workflow_scenic_pixi/05_tests/README.md)。先准备自己的[表达数据](06_scenic/04_workflow_scenic_pixi/03_expression/docs/25_single_cell.md)，正式 ctx 请用[第 32 步的修正入口](06_scenic/04_workflow_scenic_pixi/04_network/docs/32_ctx.md)。本版使用相对路径。历史目录按原样保留，下面的旧批次记录和 `MANIFEST.tsv` 仍描述原归档。
+
+本仓库整理水稻单细胞多组学项目的分析代码和说明，范围从下载公共数据 [GEO GSE232863](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE232863)（BioProject [PRJNA974167](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA974167)，论文 [*A single-cell multi-omics atlas of rice*](https://www.nature.com/articles/s41586-025-09251-0)）开始，经过共用前处理（Step 1–12）、第一轮自己的质控和手动注释（Step 13–18）、9 月 14 日改用作者细胞和作者注释的重跑（`analysis_2026`，Step 13、14、14B、19），一直到 pySCENIC 的 metacell 表达矩阵、GRN、cisTarget（ctx）、AUCell 和下游分析。
 
 仓库只保存脚本（R、Python、Shell、Slurm）、配置文件（YAML）和分析说明（Markdown、少量 CSV 记录）。**不包含**测序原始数据、RDS/loom/h5 对象、参考基因组、motif 数据库和结果文件。数据需要按下文路径自行准备。
 
-> 说明：仓库里的脚本保留了原来的服务器绝对路径（如 `/public/home/liuzhongpeng/rice_singlecell_atlas`）。换到别的机器运行时需要修改这些路径。本仓库也不是一键重跑包。
+> 早期版本保留了原服务器的绝对路径，换到其他机器时需按实际位置修改。新版 Pixi 项目中的命令请在该子目录下执行。
 
 ## 数据来源
 
@@ -25,7 +29,7 @@
 | `06_scenic/` | SCENIC 各版本，见下一节 |
 | `90_archive/` | 历史副本和备份，仅供对照 |
 | `docs/` | `mac_project/`：Mac 项目的 README、HANDOFF、分类说明、迁移记录和资料核查笔记；`migration_20261124/`：11 月 24 日把依赖文件迁到 `workflow_singlecell_v2` 的验收摘要 |
-| `MANIFEST.tsv` | 每个文件的仓库路径、阶段、原始位置、大小、修改时间、md5 和备注 |
+| `MANIFEST.tsv` | 原归档的文件位置、阶段、大小、修改时间、md5 和备注 |
 
 ### SCENIC 各版本
 
@@ -35,11 +39,12 @@
 | `06_scenic/00_earlier_scenic_sep/scenic_reproduce_server/` | 10 月初服务器上的从头复现版本 | 早期版本 |
 | `06_scenic/00_earlier_scenic_sep/workflow_singlecell_server_nov10/` | 服务器 `workflow_singlecell/`，11 月 10 日的统一版 | 早期版本 |
 | `06_scenic/00_earlier_scenic_sep/workflow_singlecell_v1_nov23_mac/` | Mac 上的 `rice_singlecell_atlas_v1/workflow_singlecell`（11 月 23 日） | 早期版本 |
-| `06_scenic/01_reference_db_and_metacells_v2_stepbystep/` | `scenic_v2_stepbystep`：参考库构建（TSS、CISBP、PlantTFDB、合并参考）和 03 metacell 表达矩阵 | **最终 SCENIC 用的 metacell loom 由这里的脚本生成** |
-| `06_scenic/02_scenic_v2_home_grn_to_downstream/` | `scenic_v2_home`：11 月 18 日新建的独立目录，seed 42，从 GRN 重算到 07/08 下游 | **最终 SCENIC 结果所在的版本** |
+| `06_scenic/01_reference_db_and_metacells_v2_stepbystep/` | `scenic_v2_stepbystep`：参考库构建（TSS、CISBP、PlantTFDB、合并参考）和 03 metacell 表达矩阵 | **原批次最终 SCENIC 用的 metacell loom 由这里的脚本生成** |
+| `06_scenic/02_scenic_v2_home_grn_to_downstream/` | `scenic_v2_home`：11 月 18 日新建的独立目录，seed 42，从 GRN 重算到 07/08 下游 | **原批次最终 SCENIC 结果所在的版本** |
 | `06_scenic/03_workflow_singlecell_v2_nov25/` | `rice_singlecell_atlas_v1/workflow_singlecell_v2`：11 月 24–25 日的迭代候选版 | 按它自己的 README，只做了代码、路径和小型合成测试，没有跑真实数据，**不是最终结果的来源** |
+| [`06_scenic/04_workflow_scenic_pixi/`](06_scenic/04_workflow_scenic_pixi/README.md) | 独立 Pixi 项目，MSU7 参考库、metacell、GRN、ctx、AUCell 和下游复检 | **新批次工作流** |
 
-最终结果的依据：`scenic_v2_home/README.md` 写明 GRN 读取 `scenic_v2_stepbystep/03_expression/01_metacells/05_expression_for_scenic.loom`；ctx、AUCell 和下游的配置也都指向这个 loom 以及 `scenic_v2_home` 下 `run_01_seed42` 的输出。
+原归档的版本关系可在 `scenic_v2_home/README.md` 核对。该批次的 GRN 使用 `scenic_v2_stepbystep/03_expression/01_metacells/05_expression_for_scenic.loom`，ctx、AUCell 和下游配置使用这份 Loom 以及 `scenic_v2_home` 下 `run_01_seed42` 的输出。
 
 ## 流程总览
 
@@ -64,7 +69,7 @@ flowchart TD
 
 ## 步骤表
 
-表中的“服务器结果位置”是脚本里写的输出路径，相对于服务器项目根目录 `/public/home/liuzhongpeng/rice_singlecell_atlas/`，除非另有说明。
+表中的“服务器结果位置”是脚本里写的输出路径，相对于服务器项目根目录 `$HOME/rice_singlecell_atlas/`，除非另有说明。
 
 ### 下载与共用前处理
 
@@ -103,7 +108,7 @@ flowchart TD
 | Step 19 hdWGCNA | `04_hdwgcna_step19/Step19_hdWGCNA_ARC_raw_author_annotations.R` | Step 14 结果 | `results/analysis_2026/step19_hdwgcna_author_arc_raw/` |
 | Step 19B / 19C | `04_hdwgcna_step19/Step19B_Export_average_gene_expression.R`、`Step19C_hdWGCNA_downstream_analysis.R`、`step19c_modules/` | Step 19 结果 | 平均表达和模块下游结果 |
 
-Step 14 输出的 8 器官 `annotated_list.rds` 是 SCENIC 构建 metacell 的输入。11 月 24 日它被迁到 `/public/home/liuzhongpeng/rice_singlecell_atlas_v1/workflow_singlecell_v2/inputs/expression/annotated_list.rds`，原位置已没有这个文件（见 `docs/migration_20261124/`）。
+Step 14 输出的 8 器官 `annotated_list.rds` 是 SCENIC 构建 metacell 的输入。11 月 24 日它被迁到 `$HOME/rice_singlecell_atlas_v1/workflow_singlecell_v2/inputs/expression/annotated_list.rds`，原位置已没有这个文件（见 `docs/migration_20261124/`）。
 
 ### SCENIC
 

@@ -1,0 +1,3 @@
+#motif_id	gene_name	motif_similarity_qvalue	orthologous_identity	description
+motif_A	TF_A	0.0	1.0	gene is directly annotated
+motif_B	TF_B	0.0	1.0	gene is directly annotated

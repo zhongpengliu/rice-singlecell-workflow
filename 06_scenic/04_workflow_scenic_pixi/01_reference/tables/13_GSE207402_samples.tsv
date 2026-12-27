@@ -1,0 +1,5 @@
+gsm	protein	role	dna_cultivar	biosample	sra_experiment	sra_run	control_gsm	jaspar_matrix	peak_file	peak_bytes	peak_rows
+GSM6285574	OsBZIP42	experiment	Nipponbare	SAMN29485384	SRX16005279	SRR19962816	GSM6285577	MA2422.1	GSM6285574_HALO-OsBZIP42_retic_noMulti_withNeg_GEM_events.narrowPeak.gz	457480	28323
+GSM6285575	OsBZIP69	experiment	Nipponbare	SAMN29485383	SRX16005280	SRR19962815	GSM6285577	MA2423.1	GSM6285575_HALO-OsBZIP69_retic_noMulti_withNeg_GEM_events.narrowPeak.gz	20927	1107
+GSM6285576	OsBZIP77	experiment	Nipponbare	SAMN29485382	SRX16005281	SRR19962814	GSM6285577	MA2424.1	GSM6285576_HALO-OsBZIP77_noMulti_withNeg_GEM_events.narrowPeak.gz	35953	2059
+GSM6285577	HALO-GST	control	Nipponbare	SAMN29485381	SRX16005282	SRR19962813	.	.	GSM6285577_Os_HALO-GST_retic_noMulti_GEM_events.narrowPeak.gz	3495	194

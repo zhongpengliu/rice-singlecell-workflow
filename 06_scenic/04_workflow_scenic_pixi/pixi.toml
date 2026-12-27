@@ -1,0 +1,101 @@
+[workspace]
+channels = ["conda-forge", "bioconda"]
+name = "workflow_scenic"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+
+# Step 03 只给 base 添加依赖，后续分析环境可独立选择版本。
+[feature.base.dependencies]
+python = "3.12.*"
+pandas = "2.3.*"
+numpy = "2.*"
+pyyaml = "6.*"
+requests = "2.*"
+wget = "*"
+curl = "*"
+git = "2.*"
+pigz = "*"
+seqkit = "2.*"
+
+# Step 04 按建库工具的 Python 3.10 与 NumPy 1.21 组合单独解析。
+[feature.database.dependencies]
+python = "3.10.*"
+numpy = "1.21.*"
+pandas = "2.0.*"
+pyarrow = "23.0.*"
+numba = "0.57.*"
+python-flatbuffers = "*"
+scipy = "*"
+biopython = "*"
+pyfaidx = "*"
+pyyaml = "6.*"
+ctxcore = "0.2.*"
+# ctxcore 0.2.0 需要 pkg_resources，setuptools 82 起已移除该模块。
+setuptools = "80.8.*"
+
+# Step 05 pySCENIC 0.12.1 使用独立的 Python、NumPy 和 Dask 组合。
+[feature.pyscenic.dependencies]
+python = ">=3.10.6,<3.11"
+pyscenic = "==0.12.1"
+arboreto = "==0.1.6"
+ctxcore = "==0.2.0"
+numpy = "==1.23.5"
+pandas = "1.5.*"
+scipy = "1.9.*"
+scikit-learn = "==1.1.3"
+numba = "==0.56.4"
+pyarrow = "10.0.*"
+loompy = "3.0.*"
+h5py = "3.*"
+dask = "2023.4.*"
+distributed = "2023.4.*"
+setuptools = "80.8.*"
+# 补齐上游依赖，让 UMAP 与上面的 scikit-learn 保持兼容。
+multiprocessing_on_dill = "*"
+umap-learn = "==0.5.3"
+# pyscenic.plotting 使用 Matplotlib 和 Seaborn，服务器无需图形桌面。
+matplotlib-base = "3.7.*"
+seaborn-base = "0.12.*"
+
+# Step 06 Seurat、文件交换、绘图及 SCENIC 下游统计。
+[feature.r.dependencies]
+r-base = "==4.5.3"
+r-seurat = "==5.5.1"
+r-seuratobject = "==5.4.0"
+r-matrix = "==1.7_5"
+r-arrow = "==25.0.0"
+r-hdf5r = "==1.3.12"
+"r-data.table" = "==1.18.4"
+r-jsonlite = "==2.0.0"
+r-yaml = "2.*"
+r-ggplot2 = "==4.0.3"
+r-ggrepel = "0.9.*"
+r-pheatmap = "1.0.*"
+r-patchwork = "1.3.*"
+r-igraph = "==2.3.3"
+r-uwot = "0.2.*"
+r-lme4 = "2.0.*"
+r-philentropy = "==0.10.0"
+# SCopeLoomR 的其余依赖。包本身由独立脚本安装到项目内。
+r-rjson = "*"
+r-base64enc = "*"
+r-plyr = "*"
+r-rlist = "*"
+# SCopeLoomR 随包数据 sce 需要的 Bioconductor 类。
+bioconductor-singlecellexperiment = "1.32.*"
+
+# 只在 r 环境使用本项目的附加包目录，隔离个人和系统 R 包。
+[feature.r.activation.env]
+R_LIBS = "$PIXI_WORKSPACE_ROOT/tools/r/library"
+R_LIBS_USER = "NULL"
+R_LIBS_SITE = "NULL"
+
+[environments]
+base = { features = ["base"], no-default-feature = true }
+database = { features = ["database"], no-default-feature = true }
+pyscenic = { features = ["pyscenic"], no-default-feature = true }
+r = { features = ["r"], no-default-feature = true }
