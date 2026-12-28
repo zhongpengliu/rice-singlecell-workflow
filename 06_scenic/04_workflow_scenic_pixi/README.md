@@ -1,6 +1,6 @@
 # 水稻单细胞调控网络分析 · Rice SCENIC
 
-**日本晴 MSU7 · Linux x86_64 · 4.0.0rc1 · `scenic-v4-pixi`**
+**日本晴 MSU7 · Linux x86_64 · [v4.0.0](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0) · `scenic-v4-pixi`**
 
 从已注释的水稻单细胞 Seurat 对象出发，构建 metacell 表达矩阵，推断 TF–靶基因网络，计算调控子活性，用公开 DAP-seq 数据检查候选关系的体外结合证据。也可以从日本晴基因组、基因注释和 motif 原件开始构建 cisTarget 排名库。
 
@@ -8,13 +8,15 @@
 
 ## 从这里开始
 
-先按[下载说明](QUICKSTART.md#从-github-下载)获取 `scenic-v4-pixi` 分支，进入 `06_scenic/04_workflow_scenic_pixi/`。本目录含 `pixi.toml`、`pixi.lock`、`LICENSE.md` 和 `05_tests/53_release.md`。拿到独立导出副本时，直接进入含这四个文件的目录。
+按[下载说明](QUICKSTART.md#找到项目)在新目录解压 `workflow_scenic_v4.0.0_source.zip`，进入 `workflow_scenic/`。也可检出 `v4.0.0` 标签，进入 `06_scenic/04_workflow_scenic_pixi/`。两种方式都应看到 `pixi.toml`、`pixi.lock`、`LICENSE.md` 和 `05_tests/53_release.md`。
+
+**如果 RAP–MSU 返回维护公告**，已有同版原件时按[离线方法](01_reference/docs/08_reference.md#离线导入)导入并单独复检。缺少该表时，可先完成第 52 步教学示例。
 
 | 你想做什么 | 先做什么 | 完成后看哪里 |
 | --- | --- | --- |
 | 第一次使用，手头没有水稻数据 | [安装并运行模拟示例](QUICKSTART.md) | [25 条模拟候选的答案与练习](05_tests/validation/README.md) |
 | 自建 MSU7 数据库 | [准备 11 组原件](01_reference/README.md#正式建库所需的原件)，再做 [16–24](02_database/README.md) | 筛选版排名库、注释表、可用 TF 名单 |
-| 分析自己的数据 | [核对输入对象](03_expression/docs/25_single_cell.md#输入要求)，再做 [25–29](03_expression/README.md)、[30–34](04_network/README.md) | Loom、GRN、调控子和活性矩阵 |
+| 分析自己的数据 | [核对 Seurat 对象和四份参考表](03_expression/docs/25_single_cell.md#输入要求)，再做 [25–29](03_expression/README.md)、[30–34](04_network/README.md) | Loom、GRN、调控子和活性矩阵 |
 | 比较器官、细胞类型或 TF | [35–44 下游分析](06_downstream/README.md) | 目标基因、活性分布、RSS、CSI、相关性 |
 | 检查体外结合证据 | [补齐实验附件](01_reference/README.md#可选-dap-seq-证据)，再做 [45–51](07_validation/README.md) | 逐条证据、筛选名单、网页与图册 |
 | 交付给另一位用户 | [53 创建独立副本和复检](05_tests/53_release.md) | 可单独分发的源码，另存模拟结果 |

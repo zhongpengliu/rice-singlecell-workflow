@@ -18,13 +18,9 @@ pixi run --locked --no-install --offline -e base python -E -s -B 01_reference/sc
 
 [第 16 步](../02_database/docs/16_msu7_annotation.md#准备输入)先读取三组，随后[第 17 步](../02_database/docs/17_tf_ids.md#准备输入)补用其余八组。保留 `01_reference/tables/` 下随仓库提供的清单。**第 09、10、12、13、14 步的 DAP-seq 附件和第 15 步的重复序列组可以单独准备。** 本版排名库没有把这些附件中的峰直接并入基因排名。
 
-如果官方站点维护或动态更新，请优先保留本批次已通过复检的原件。将 `--from-dir` 指向某一组原件所在的目录，逐组导入。例如准备了 `$HOME/rice_reference_11/rap_msu/RAP-MSU.txt.gz` 时，执行下面这一条。
+**RAP–MSU 网站维护时**，按[第 08 步离线导入与单组复检](docs/08_reference.md#离线导入)处理。`--from-dir` 指向存放同版 `RAP-MSU.txt.gz` 的目录。已有 `raw/rap_msu/` 时只复检。缺少同版原件时可先准备其他组，暂缓第 17 步。
 
-```bash
-pixi run --locked --no-install --offline -e base python -E -s -B 01_reference/scripts/08_download.py rap_msu --from-dir "$HOME/rice_reference_11/rap_msu"
-```
-
-若出现 `curl (6)`，先确认计算节点能解析和访问来源域名。遇到 `curl (56)` 等传输中断，先看目标组是否存在。不存在时可重跑单组命令，已存在时先复检。网站返回维护公告时不能将网页改名当作压缩文件。若暂时拿不到同版原件，可先练习[小型模拟流程](../05_tests/README.md)。
+若出现 `curl (6)`，先确认计算节点能解析和访问来源域名。遇到 `curl (56)` 等传输中断，先看目标组是否存在。不存在时可重跑单组命令，已存在时先复检。网站返回维护公告时不能将网页改名当作压缩文件。若暂时拿不到同版原件，可先练习[第 52 步模拟流程](../05_tests/validation/README.md)。
 
 如果调度系统在下载中途终止作业，`raw/` 下可能留下以点开头的准备目录，例如 `.msu7-...`。该目录不是正式结果。先确认原作业已停止，并检查 `raw/msu7/`。正式目录不存在时，重新下载完整组，或用另一台机器取得的同版原件执行 `--from-dir`。不要把未下载完的文件改名后导入。
 

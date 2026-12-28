@@ -64,7 +64,7 @@ def check_versions(copy):
     manifest = tomllib.loads((copy / "pixi.toml").read_text())
     citation = yaml.safe_load((copy / "CITATION.cff").read_text())
     version = manifest["workspace"]["version"]
-    if version != "4.0.0rc1" or citation["version"] != version:
+    if version != "4.0.0" or citation["version"] != version:
         sys.exit("FAIL  请核对 pixi.toml 和 CITATION.cff 的项目版本。")
     lock = yaml.safe_load((copy / "pixi.lock").read_text())
     for env in ("base", "database", "pyscenic", "r"):

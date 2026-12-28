@@ -6,7 +6,7 @@
 
 ## 已有项目时先导出
 
-在已安装本候选版 `base` 的项目根目录执行。父目录须可写，示例中的同级子目录 `workflow_scenic_check` 必须不存在。如果是第一次收到源码包，直接按[快速入门](../QUICKSTART.md#找到项目)解压及安装，不需要先有另一份项目。
+在已安装本版 `base` 的项目根目录执行。父目录须可写，示例中的同级子目录 `workflow_scenic_check` 必须不存在。如果是第一次收到源码包，直接按[快速入门](../QUICKSTART.md#找到项目)解压及安装，不需要先有另一份项目。
 
 ```bash
 bash 00_environment/07_new_version.sh workflow_scenic_check
@@ -20,9 +20,9 @@ bash 00_environment/07_new_version.sh workflow_scenic_check
 pixi run --locked --no-install --offline -e base python -I -B 05_tests/check_release.py ../workflow_scenic_check
 ```
 
-预期末行为 `PASS  53  4.0.0rc1  245 个文件。` 并提示可以安装。复检脚本按源码类型独立查找文件，逐份比较内容和执行权限，拒绝额外目录、符号链接和硬链接到原文件的副本。另查 Python 和 Bash 语法、文档的本地相对路径、引用版本以及四个环境的锁定记录。
+预期末行为 `PASS  53  4.0.0  245 个文件。` 并提示可以安装。复检脚本按源码类型独立查找文件，逐份比较内容和执行权限，拒绝额外目录、符号链接和硬链接到原文件的副本。另查 Python 和 Bash 语法、文档的本地相对路径、引用版本以及四个环境的锁定记录。
 
-GitHub 的 `scenic-v4-pixi` 版包含 [LICENSE.md](../LICENSE.md)，共 245 个文件。此前的第 53 步独立源码包是 244 个文件。请用各自版本的脚本和清单复检。
+[v4.0.0 正式版](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0)的独立源码包与标签下的工作流子目录都包含 [LICENSE.md](../LICENSE.md)，共 245 个文件。此前的第 53 步独立源码包是 244 个文件。请用各自版本的脚本和清单复检。
 
 此项比较需要两份独立源码。它不检查外部网址、Markdown 页内锚点、R 运行结果或数据来源是否合法，也不会运行下游程序。安装后出现的 `.pixi/`、`tools/` 和结果目录不属于干净源码，请只对刚导出的副本做本项检查。
 

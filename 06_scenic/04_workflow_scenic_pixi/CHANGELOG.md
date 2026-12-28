@@ -2,7 +2,18 @@
 
 [项目首页](README.md) · [快速入门](QUICKSTART.md) · [发布复检](05_tests/53_release.md)
 
-## 4.0.0rc1 · `scenic-v4-pixi`
+## v4.0.0 · 正式版
+
+[发布页与附件](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0) · [安装与运行](QUICKSTART.md#找到项目) · [离线导入 RAP–MSU](01_reference/docs/08_reference.md#离线导入) · [代码许可](LICENSE.md)
+
+本版覆盖第 01–53 步。与早期公开流程相比，新增第 45–51 步 DAP-seq 结合验证、第 52 步模拟练习和第 53 步源码复检。第 54 和 55 步记录仓库整理与发布，使用者无需执行。
+
+- **安装**　下载 `workflow_scenic_v4.0.0_source.zip`，在新目录解压。也可检出 `v4.0.0` 标签，进入 `06_scenic/04_workflow_scenic_pixi/`。请保留旧项目和结果。
+- **试用**　第 52 步只需 base、pyscenic、r 和 SCopeLoomR。发布页另提供本步的结果 ZIP、HTML 和 PDF。25 条模拟候选只用于教学。真实 DAP-seq 峰提供体外结合证据，不能单独确定体内调控方向或因果关系。
+- **正式分析**　从头建库需[11 组原件](01_reference/README.md#正式建库所需的原件)。第 25 步的模拟与真实输入都需要[四份参考表](03_expression/docs/25_single_cell.md#输入要求)。第 32 步请使用[项目的 ctx 入口](04_network/docs/32_ctx.md)保持 motif 与靶基因对齐。正式排名库、真实表达数据及第三方原件不随附件提供。
+- **本次调整**　第 55 步统一项目、引用和复检版本号，补充下载、离线导入、输入要求与资源实测说明。相对[第 54 步](https://github.com/zhongpengliu/rice-singlecell-workflow/commit/3d86ad104538d41032154d675eb51aff0248b31e)，分析程序、参数和 `pixi.lock` 保持不变。
+
+### 第 54 步公开源码
 
 第 54 步在原仓库新建分支。第一笔提交保留第 53 步验收的 244 个原文件。发布时增加了项目级 [LICENSE.md](LICENSE.md)，更新[下载方法](QUICKSTART.md#从-github-下载)、导出清单和独立复检的文件数。GitHub 版共 245 个文件。分析程序、参数和软件锁文件保持不变。
 
@@ -25,7 +36,7 @@
 
 ## 第 52 步源码基线
 
-包括 00–07 八个模块。第 45–51 步使用已有的日本晴 DAP-seq 原件核对候选关系，按证据、匹配背景、motif 位置和参数稳健性生成分层名单及报告。第 52 步增加 25 条模拟候选、逐条答案和复检示例。原版源码包及其结果应与候选版分开保留。
+包括 00–07 八个模块。第 45–51 步使用已有的日本晴 DAP-seq 原件核对候选关系，按证据、匹配背景、motif 位置和参数稳健性生成分层名单及报告。第 52 步增加 25 条模拟候选、逐条答案和复检示例。请将原版源码包及其结果与后续版本分开保留。
 
 ## 早期公开版本
 

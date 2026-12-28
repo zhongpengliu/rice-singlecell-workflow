@@ -2,7 +2,7 @@
 channels = ["conda-forge", "bioconda"]
 name = "workflow_scenic"
 platforms = ["linux-64"]
-version = "4.0.0rc1"
+version = "4.0.0"
 
 [tasks]
 

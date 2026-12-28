@@ -6,32 +6,32 @@
 
 ## 找到项目
 
-从下列方式中选一种。已进入含 `pixi.toml` 的项目目录时，直接核对平台和文件。
+**只选下面一种方法。** 建议使用独立源码包。已经进入含 `pixi.toml` 的 v4.0.0 目录时，可直接[核对平台和文件](#核对平台和文件)。旧版及其结果请留在原处。
 
 ### 从 GitHub 下载
 
-在有写入权限的 Linux 目录执行。目标目录 `rice-scenic-v4/` 应当不存在。如果已有同名目录，请换一个新目录，并同步调整下一条命令。
+打开 [v4.0.0 发布页](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0)，从 Assets 下载 **`workflow_scenic_v4.0.0_source.zip`**。把文件放进服务器上新建的空目录，进入该目录。确认里面没有 `workflow_scenic/` 后再解压。需要 `unzip`，也可在本机解压后连同隐藏文件完整上传。
 
 ```bash
-git clone --branch scenic-v4-pixi --single-branch --depth 1 https://github.com/zhongpengliu/rice-singlecell-workflow.git rice-scenic-v4
-```
-
-```bash
-cd rice-scenic-v4/06_scenic/04_workflow_scenic_pixi
-```
-
-没有 Git 时，可下载 [scenic-v4-pixi 分支 ZIP](https://github.com/zhongpengliu/rice-singlecell-workflow/archive/refs/heads/scenic-v4-pixi.zip)，在空目录解压，进入解压目录下的 `06_scenic/04_workflow_scenic_pixi/`。请保留 `.gitignore` 和 `.gitattributes`。使用 GitHub 网页时先确认当前分支是 `scenic-v4-pixi`。
-
-### 已有第 53 步的独立源码包
-
-只有拿到 `workflow_scenic_step53_source.zip` 时才在**空目录**中执行下面两条命令。该包保留发布前的 244 个文件，按包内第 53 步的文件数复检。GitHub 版增加了 [LICENSE.md](LICENSE.md)，导出后应有 245 个文件。
-
-```bash
-unzip -n workflow_scenic_step53_source.zip
+unzip -n workflow_scenic_v4.0.0_source.zip
 ```
 
 ```bash
 cd workflow_scenic
+```
+
+独立源码包含 245 个文件。`example.zip` 结尾的附件是模拟练习结果，另两个 HTML 和 PDF 附件可直接查看。GitHub 自动生成的 Source code 压缩包包含仓库其他项目，解压后请进入其中的 `06_scenic/04_workflow_scenic_pixi/`。
+
+### 使用 Git 固定版本
+
+也可以在有写入权限的目录中克隆标签。确认 `rice-scenic-v4/` 尚不存在。标签检出时提示 `detached HEAD` 属于正常现象，可以直接运行。
+
+```bash
+git clone --branch v4.0.0 --single-branch --depth 1 https://github.com/zhongpengliu/rice-singlecell-workflow.git rice-scenic-v4
+```
+
+```bash
+cd rice-scenic-v4/06_scenic/04_workflow_scenic_pixi
 ```
 
 ### 核对平台和文件
@@ -169,8 +169,8 @@ bash 00_environment/07_status.sh
 ## 换成自己的数据
 
 1. 先读[资源表](RESOURCES.md)，根据目标决定是否建库、是否做 DAP-seq 验证。
-2. [第 08、11、15 步](01_reference/README.md#正式建库所需的原件)准备同版原件。RAP–MSU 返回公告网页时请停止在线下载，使用已核验的同版原件或等待恢复。不要把公告改成压缩包文件名。
-3. 按[流程手册](WORKFLOW.md#步骤依赖)做数据库和表达准备。先检查 Seurat 原始计数、基因编号、器官名称、PCA 及重复信息。
+2. [第 08、11、15 步](01_reference/README.md#正式建库所需的原件)准备同版原件。如果 RAP–MSU 下载返回维护公告，按[第 08 步离线导入和单独复检](01_reference/docs/08_reference.md#离线导入)使用同版 `RAP-MSU.txt.gz`。没有同版原件时，暂缓第 17 步，仍可运行第 52 步。
+3. 按[流程手册](WORKFLOW.md#步骤依赖)做数据库和表达准备。[第 25 步](03_expression/docs/25_single_cell.md#输入要求)的模拟输入和真实输入都需要第 16、17、24 步的四份参考表。另请检查 Seurat 原始计数、基因编号、器官名称、PCA 及重复信息。
 4. 用同一批次的输入和运行名衔接各步。正式命令常以 `rice` 为例，练习用的 `demo52` 只在教学目录中使用。
 
 **确认软件和示例正常以后再提交正式计算。** 重跑示例时换新运行名，避免覆盖原有输出。安装或环境异常先看[维护说明](00_environment/07_management.md#遇到问题)。

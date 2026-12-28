@@ -91,15 +91,31 @@ pixi run --locked --no-install -e base python -E -s -B 01_reference/scripts/08_d
 
 ## 离线导入
 
-在另一台能访问官网的机器获取所需的原件，放入服务器的一个目录，例如 `$HOME/downloads`。只需准备所选组的文件，名称按下方目录树填写。CIS-BP 只需提供原始物种 ZIP，将带日期的下载文件重命名为 `Oryza_sativa_CISBP_3.10.zip`，不要预先解压或重新打包。JASPAR 需按[清单](../tables/08_jaspar_core.tsv)放入全部 22 个原始 JSON，文件名为第一列加 `.json`。若使用配套原件包，先解压外层 ZIP，将下方命令里的 `$HOME/downloads` 换成解压后的 `rice_reference` 目录。
+### RAP–MSU 网站维护时
 
-例如，将同版 `RAP-MSU.txt.gz` 放在 `$HOME/downloads/` 中，保留文件名和 gzip 压缩。运行下面这一条命令。
+在含 `pixi.toml` 的项目根目录操作，先装好 [base](../../00_environment/03_base.md)。[历史文件链接](https://rapdb.dna.naro.go.jp/download/archive/build5/RAP-MSU.txt.gz)有时会跳转到 [NARO 维护公告](https://www.naro.go.jp/other/laboratory/naro/161105.html)。即使网页显示下载成功，也不能把 HTML 改名为压缩包。
+
+1. 检查目标目录 `01_reference/raw/rap_msu/`。已存在时直接执行下面的**复检**，不要重复导入或覆盖。
+2. 目标目录不存在时，准备从原站取得并核验过的同版 `RAP-MSU.txt.gz`，保留原文件名和 gzip 格式。示例位置是 `$HOME/downloads/RAP-MSU.txt.gz`。也可把 `--from-dir` 后的**目录**换成旧项目的 `01_reference/raw/rap_msu/`。
+3. 缺少原件时先做其他组或[第 52 步教学示例](../../05_tests/validation/README.md)。等原站恢复后再[在线获取](#下载-rap-与-msu-对照表)。第 17 步需要这份表，不能用另一版映射替代。发布附件不含该文件。
+
+**导入**　只在目标目录尚不存在时执行。脚本复制并检查原件，成功后查看 `01_reference/raw/rap_msu/RAP-MSU.txt.gz`。
 
 ```bash
 pixi run --locked --no-install --offline -e base python -E -s -B 01_reference/scripts/08_download.py rap_msu --from-dir "$HOME/downloads"
 ```
 
-其余四组可将 `rap_msu` 换成 `msu7`、`cisbp`、`planttfdb` 或 `jaspar`。`--from-dir` 指向原件所在的**目录**，脚本会复制并执行相同检查。若从一份已验收的项目复用，请分别指向旧项目下的 `01_reference/raw/msu7/`、`rap_msu/`、`cisbp/`、`planttfdb/` 或 `jaspar/`。本地导入仍需提前装好 base。
+**复检**　新导入和已有的原件都可以单独检查，其他组未下载时也可执行。
+
+```bash
+pixi run --locked --no-install --offline -e base python -E -s -B 01_reference/scripts/check_reference.py rap_msu
+```
+
+核对 `PASS  rap_msu`。本版有 44,755 行，其中 10,052 行没有 MSU 对应项，492 行对应多个 MSU 基因。若检查失败，请先核对文件来源、版本和压缩格式。
+
+### 其他四组
+
+同样安装好 base 后，将所选组的原件放在单独目录。把导入命令中的 `rap_msu` 换成 `msu7`、`cisbp`、`planttfdb` 或 `jaspar`，并替换来源目录。文件名见下方目录树。CIS-BP 使用原始物种 ZIP，将带日期的文件重命名为 `Oryza_sativa_CISBP_3.10.zip`，不要预先解压或重新打包。JASPAR 按[清单](../tables/08_jaspar_core.tsv)放入全部 22 个原始 JSON，文件名为第一列加 `.json`。
 
 ## 只读复检
 

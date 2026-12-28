@@ -8,6 +8,8 @@
 - **第一次运行**　在项目根目录从 [52A](#52a) 开始。每个命令单独执行，先读输出，复检通过后再继续。全程 40 条 Pixi 命令，另有一次切换目录。脚本不会启动下一步。
 - **想重做**　只把第一条命令末尾和下一条 `cd` 中的 `validation52` 换成新目录名，例如 `lesson02`。内部批次名一直用 `demo52`。不要预建目录。已有输出时先复检，不覆盖或删除旧结果。
 
+[v4.0.0 发布页](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0)提供三份教学附件。`workflow_scenic_v4.0.0_example.html` 可下载到本机查询，`workflow_scenic_v4.0.0_example.pdf` 用于查看图册，`workflow_scenic_v4.0.0_example.zip` 保存完整模拟输入和结果。请将结果包解压到另一个空目录。打开解压后的 `validation52/07_validation/report/demo52/report.html` 即可阅读。自己运行 52A 时应从干净的源码目录开始。
+
 ## 需要什么
 
 Linux x86_64，含配套 `pixi.toml`、`pixi.lock` 的本版源码，完成 [Pixi](../../00_environment/README.md)、[base](../../00_environment/03_base.md)、[pySCENIC](../../00_environment/05_pyscenic.md) 和 [R 与 SCopeLoomR](../../00_environment/06_r.md) 的安装和测试。R 需支持 Cairo 和 PNG。已初始化的项目保留原环境。没有安装时按项目首页顺序准备环境即可。

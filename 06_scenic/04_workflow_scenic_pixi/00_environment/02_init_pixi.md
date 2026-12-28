@@ -39,7 +39,7 @@ cat pixi.toml
 | `name` | `workflow_scenic` |
 | `channels` | 第一项 `conda-forge`，第二项 `bioconda` |
 | `platforms` | `linux-64`，即 Linux x86_64 |
-| `version` | 空项目初始值为 `0.1.0`，本次候选版清单为 `4.0.0rc1`。Pixi 程序版本另计 |
+| `version` | 空项目初始值为 `0.1.0`，本版清单为 `4.0.0`。Pixi 程序版本另计 |
 
 新项目中的 `[tasks]` 和 `[dependencies]` 为空是正常的。终端显示 `Environment: default` 表示 Pixi 正在读取默认配置。此时尚未安装环境。已有仓库可能包含更多依赖和任务，请以仓库提供的配置为准。
 
