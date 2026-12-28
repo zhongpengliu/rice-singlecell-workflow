@@ -1,8 +1,12 @@
 # 水稻单细胞多组学分析流程：从公共数据下载到 SCENIC 下游结果
 
-**[新版 SCENIC · 从 Pixi 安装到调控子分析](06_scenic/04_workflow_scenic_pixi/README.md)**
+**[水稻 SCENIC · 从 Pixi 安装到日本晴 DAP-seq 结合验证](06_scenic/04_workflow_scenic_pixi/README.md)**
 
-在 Linux x86_64 上复现本次流程，请进入 `06_scenic/04_workflow_scenic_pixi/`。这里有 01–44 步的脚本、独立复检、使用说明和[小型示例](06_scenic/04_workflow_scenic_pixi/05_tests/README.md)。先准备自己的[表达数据](06_scenic/04_workflow_scenic_pixi/03_expression/docs/25_single_cell.md)，正式 ctx 请用[第 32 步的修正入口](06_scenic/04_workflow_scenic_pixi/04_network/docs/32_ctx.md)。本版使用相对路径。历史目录按原样保留，下面的旧批次记录和 `MANIFEST.tsv` 仍描述原归档。
+首次使用请按[快速入门](06_scenic/04_workflow_scenic_pixi/QUICKSTART.md)在 Linux x86_64 服务器安装。没有水稻数据时，可先用 [25 条模拟候选练习](06_scenic/04_workflow_scenic_pixi/05_tests/validation/README.md)生成一份可查询的报告。完整工作流包括第 01–53 步，详见[操作手册](06_scenic/04_workflow_scenic_pixi/WORKFLOW.md)和[资源说明](06_scenic/04_workflow_scenic_pixi/RESOURCES.md)。
+
+正式分析需自行准备[参考原件](06_scenic/04_workflow_scenic_pixi/01_reference/README.md)和[已注释的 Seurat 对象](06_scenic/04_workflow_scenic_pixi/03_expression/docs/25_single_cell.md)。第 32 步请使用[修正后的 ctx 入口](06_scenic/04_workflow_scenic_pixi/04_network/docs/32_ctx.md)。公开 DAP-seq 数据用于检查体外结合支持。历史目录与 MANIFEST.tsv 仍描述原归档。
+
+当前分支为 `scenic-v4-pixi`。[MIT 许可](06_scenic/04_workflow_scenic_pixi/LICENSE.md)仅涵盖该工作流中 `zhongpengliu` 有权授权的原创代码。仓库内其他项目和历史目录保持原状。
 
 本仓库整理水稻单细胞多组学项目的分析代码和说明，范围从下载公共数据 [GEO GSE232863](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE232863)（BioProject [PRJNA974167](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA974167)，论文 [*A single-cell multi-omics atlas of rice*](https://www.nature.com/articles/s41586-025-09251-0)）开始，经过共用前处理（Step 1–12）、第一轮自己的质控和手动注释（Step 13–18）、9 月 14 日改用作者细胞和作者注释的重跑（`analysis_2026`，Step 13、14、14B、19），一直到 pySCENIC 的 metacell 表达矩阵、GRN、cisTarget（ctx）、AUCell 和下游分析。
 
@@ -42,7 +46,7 @@
 | `06_scenic/01_reference_db_and_metacells_v2_stepbystep/` | `scenic_v2_stepbystep`：参考库构建（TSS、CISBP、PlantTFDB、合并参考）和 03 metacell 表达矩阵 | **原批次最终 SCENIC 用的 metacell loom 由这里的脚本生成** |
 | `06_scenic/02_scenic_v2_home_grn_to_downstream/` | `scenic_v2_home`：11 月 18 日新建的独立目录，seed 42，从 GRN 重算到 07/08 下游 | **原批次最终 SCENIC 结果所在的版本** |
 | `06_scenic/03_workflow_singlecell_v2_nov25/` | `rice_singlecell_atlas_v1/workflow_singlecell_v2`：11 月 24–25 日的迭代候选版 | 按它自己的 README，只做了代码、路径和小型合成测试，没有跑真实数据，**不是最终结果的来源** |
-| [`06_scenic/04_workflow_scenic_pixi/`](06_scenic/04_workflow_scenic_pixi/README.md) | 独立 Pixi 项目，MSU7 参考库、metacell、GRN、ctx、AUCell 和下游复检 | **新批次工作流** |
+| [`06_scenic/04_workflow_scenic_pixi/`](06_scenic/04_workflow_scenic_pixi/README.md) | Pixi 环境、MSU7 建库、metacell、网络、活性、DAP-seq 验证、教学与发布复检 | **第 01–53 步** |
 
 原归档的版本关系可在 `scenic_v2_home/README.md` 核对。该批次的 GRN 使用 `scenic_v2_stepbystep/03_expression/01_metacells/05_expression_for_scenic.loom`，ctx、AUCell 和下游配置使用这份 Loom 以及 `scenic_v2_home` 下 `run_01_seed42` 的输出。
 

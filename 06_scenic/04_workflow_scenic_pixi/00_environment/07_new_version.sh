@@ -16,7 +16,7 @@ fi
 # 只复制下列源码和模拟输入。以后扩充项目时，在这里补充需要带走的文件。
 files=(
     .gitattributes .gitignore README.md pixi.toml pixi.lock
-    QUICKSTART.md WORKFLOW.md RESOURCES.md CHANGELOG.md CITATION.cff
+    QUICKSTART.md WORKFLOW.md RESOURCES.md CHANGELOG.md CITATION.cff LICENSE.md
     00_environment/{README.md,01_install_pixi.sh,02_init_pixi.md,02_init_pixi.sh}
     00_environment/03_{base.md,install_base.sh,test_base.sh}
     00_environment/04_{database.md,install_database.sh,install_database_tools.sh,test_database.sh}

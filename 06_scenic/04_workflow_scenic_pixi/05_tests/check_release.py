@@ -30,8 +30,8 @@ def source_files(root):
 
 def check_copy(root, copy):
     expected = source_files(root)
-    if len(expected) != 244:
-        sys.exit(f"FAIL  原项目应有 244 份源码文件，实际找到 {len(expected)} 份。请确认版本。")
+    if len(expected) != 245:
+        sys.exit(f"FAIL  原项目应有 245 份源码文件，实际找到 {len(expected)} 份。请确认版本。")
     folders = {folder for name in expected for folder in name.parents}
     for p in copy.rglob("*"):
         name = p.relative_to(copy)

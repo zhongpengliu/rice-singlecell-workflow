@@ -1,6 +1,6 @@
 # 水稻单细胞调控网络分析 · Rice SCENIC
 
-**日本晴 MSU7 · Linux x86_64 · 发布候选版 4.0.0rc1**
+**日本晴 MSU7 · Linux x86_64 · 4.0.0rc1 · `scenic-v4-pixi`**
 
 从已注释的水稻单细胞 Seurat 对象出发，构建 metacell 表达矩阵，推断 TF–靶基因网络，计算调控子活性，用公开 DAP-seq 数据检查候选关系的体外结合证据。也可以从日本晴基因组、基因注释和 motif 原件开始构建 cisTarget 排名库。
 
@@ -8,7 +8,7 @@
 
 ## 从这里开始
 
-进入含 `pixi.toml` 和 `pixi.lock` 的项目目录。若你拿到的是第 53 步源码包，解压后的目录名为 `workflow_scenic/`。如果使用完整仓库，请在 `06_scenic/04_workflow_scenic_pixi/` 内核对版本。**确认有 `05_tests/53_release.md`，再使用本页命令。**
+先按[下载说明](QUICKSTART.md#从-github-下载)获取 `scenic-v4-pixi` 分支，进入 `06_scenic/04_workflow_scenic_pixi/`。本目录含 `pixi.toml`、`pixi.lock`、`LICENSE.md` 和 `05_tests/53_release.md`。拿到独立导出副本时，直接进入含这四个文件的目录。
 
 | 你想做什么 | 先做什么 | 完成后看哪里 |
 | --- | --- | --- |
@@ -60,4 +60,6 @@ flowchart TD
 
 ## 引用与版本
 
-引用本工作流时请保留[作者与版本信息](CITATION.cff)，并按各步骤说明分别引用实际使用的算法、数据库和实验研究。外部软件和数据的使用与分发按各自的原始条款执行。候选版未包含针对项目原创代码的正式许可文件。
+引用本工作流时请保留[作者与版本信息](CITATION.cff)，并按各步骤说明分别引用实际使用的算法、数据库和实验研究。外部软件和数据的使用与分发按各自的原始条款执行。
+
+[MIT 许可及适用范围](LICENSE.md)仅涵盖本工作流中 `zhongpengliu` 有权授权的原创代码。第三方代码、数据和仓库内其他目录均不在本次授权范围内。

@@ -6,7 +6,25 @@
 
 ## 找到项目
 
-本版为第 53 步候选源码。把 `workflow_scenic_step53_source.zip` 放到 Linux 服务器的**空目录**，确认其中没有同名 `workflow_scenic/` 后，解压一次。
+从下列方式中选一种。已进入含 `pixi.toml` 的项目目录时，直接核对平台和文件。
+
+### 从 GitHub 下载
+
+在有写入权限的 Linux 目录执行。目标目录 `rice-scenic-v4/` 应当不存在。如果已有同名目录，请换一个新目录，并同步调整下一条命令。
+
+```bash
+git clone --branch scenic-v4-pixi --single-branch --depth 1 https://github.com/zhongpengliu/rice-singlecell-workflow.git rice-scenic-v4
+```
+
+```bash
+cd rice-scenic-v4/06_scenic/04_workflow_scenic_pixi
+```
+
+没有 Git 时，可下载 [scenic-v4-pixi 分支 ZIP](https://github.com/zhongpengliu/rice-singlecell-workflow/archive/refs/heads/scenic-v4-pixi.zip)，在空目录解压，进入解压目录下的 `06_scenic/04_workflow_scenic_pixi/`。请保留 `.gitignore` 和 `.gitattributes`。使用 GitHub 网页时先确认当前分支是 `scenic-v4-pixi`。
+
+### 已有第 53 步的独立源码包
+
+只有拿到 `workflow_scenic_step53_source.zip` 时才在**空目录**中执行下面两条命令。该包保留发布前的 244 个文件，按包内第 53 步的文件数复检。GitHub 版增加了 [LICENSE.md](LICENSE.md)，导出后应有 245 个文件。
 
 ```bash
 unzip -n workflow_scenic_step53_source.zip
@@ -16,7 +34,9 @@ unzip -n workflow_scenic_step53_source.zip
 cd workflow_scenic
 ```
 
-若拿到完整仓库，请改为进入仓库内的 `06_scenic/04_workflow_scenic_pixi/`。若目录已经打开，跳过解压和切换目录。下面的项目根目录都指包含 `pixi.toml` 的这一层。
+### 核对平台和文件
+
+以下命令均从工作流项目根目录执行。
 
 ```bash
 uname -sm
@@ -26,7 +46,7 @@ uname -sm
 ls pixi.toml pixi.lock 00_environment/01_install_pixi.sh 05_tests/53_release.md
 ```
 
-预期是 `Linux x86_64` 和四个文件名。若没有最后一个文件，先检查拿到的版本。测试平台为 glibc 2.28。路径中避免空格、其他空白和冒号。需要 Bash、GNU coreutils、tar、gzip、curl 和写入权限。没有 unzip 可在其他机器解压后完整传入源码，包括隐藏文件。
+预期是 `Linux x86_64` 和四个文件名。若没有最后一个文件，先检查拿到的版本。测试平台为 glibc 2.28。路径中避免空格、其他空白和冒号。需要 Bash、GNU coreutils、tar、gzip、curl 和写入权限。若通过压缩包安装，可在其他机器解压后完整传入源码，包括隐藏文件。
 
 ## 准备软件
 
