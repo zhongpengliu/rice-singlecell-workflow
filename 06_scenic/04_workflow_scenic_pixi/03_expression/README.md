@@ -1,6 +1,6 @@
 # 03_expression · 水稻单细胞和 metacell 表达矩阵
 
-[项目首页](../README.md) · [25 单细胞](docs/25_single_cell.md) · [26 构建 metacell](docs/26_metacells.md) · [27 表达基因过滤](docs/27_gene_filter.md) · [28 归一化](docs/28_normalization.md) · [29 导出 Loom](docs/29_loom.md)
+[项目首页](../README.md) · [步骤依赖](../WORKFLOW.md#步骤依赖) · [25 单细胞](docs/25_single_cell.md) · [26 构建 metacell](docs/26_metacells.md) · [27 表达基因过滤](docs/27_gene_filter.md) · [28 归一化](docs/28_normalization.md) · [29 导出 Loom](docs/29_loom.md)
 
 | 步骤 | 输入 | 输出 | 独立复检 |
 | --- | --- | --- | --- |

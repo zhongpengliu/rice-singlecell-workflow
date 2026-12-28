@@ -44,13 +44,19 @@ pixi run --locked --no-install --offline -e pyscenic python -I -B 04_network/scr
 
 使用 Slurm 时，以这些命令替代直接执行。按集群要求补充分区和账户，确保计算节点的 `PATH` 中有 `pixi`。资源数是本批次的申请示例。每次提交一项，查日志和作业退出状态后再提交复检。
 
-1. 处理
+1. 处理。以下两种配置使用相同的输入和输出目录，只提交其中一种。原批次用 32 核。
 
 ```bash
 sbatch --nodes=1 --ntasks=1 --cpus-per-task=32 --mem=490G --time=12:00:00 --output=04_network/31_build_%j.out --wrap='pixi run --locked --no-install --offline -e pyscenic python -I -B 04_network/scripts/31_grnboost2.py 03_expression/loom/rice/expression.loom 04_network/tfs/rice/grn_tfs.txt 04_network/grn/rice --workers 12 --threads 2 --memory 36GiB'
 ```
 
-2. 复检
+第 53 步的 64 核配置需要单台节点同时满足 64 核和 490G 的申请。16 个工作进程各用 4 个线程，共 64 个计算线程。每个进程的内存上限为 28 GiB，合计 448 GiB，另留 42 GiB 给主进程、调度和其他开销。仅调整并发与进程资源，算法、随机种子和候选基因保持不变。计算速度受内存带宽和调度影响，增加核数不保证用时减半。
+
+```bash
+sbatch --nodes=1 --ntasks=1 --cpus-per-task=64 --mem=490G --time=12:00:00 --output=04_network/31_build_%j.out --wrap='pixi run --locked --no-install --offline -e pyscenic python -I -B 04_network/scripts/31_grnboost2.py 03_expression/loom/rice/expression.loom 04_network/tfs/rice/grn_tfs.txt 04_network/grn/rice --workers 16 --threads 4 --memory 28GiB'
+```
+
+2. 复检。上述任一配置正常完成后，单独提交下方命令。
 
 ```bash
 sbatch --nodes=1 --ntasks=1 --cpus-per-task=4 --mem=24G --time=01:00:00 --output=04_network/31_check_%j.out --wrap='pixi run --locked --no-install --offline -e pyscenic python -I -B 04_network/scripts/check_grn.py 03_expression/loom/rice/expression.loom 04_network/tfs/rice/grn_tfs.txt 04_network/grn/rice'

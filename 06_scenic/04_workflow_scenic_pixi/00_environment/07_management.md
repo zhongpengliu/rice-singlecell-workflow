@@ -23,7 +23,7 @@ bash 00_environment/07_status.sh r
 
 | 环境名 | 用途 | 本版直接依赖 / 安装记录 | 本版主要软件 | 缺少时查阅 |
 | --- | --- | ---: | --- | --- |
-| `base` | 通用文件处理 | 10 / 65 | Python 3.12.16、SeqKit 2.14.0 | [03 base](03_base.md) |
+| `base` | 文件与信号轨道 | 11 / 66 | Python 3.12.16、SeqKit 2.14.0、pyBigWig 0.3.24 | [03 base](03_base.md) |
 | `database` | 建库 | 12 / 138 | Python 3.10.22、ctxcore 0.2.0、cbust | [04 database](04_database.md) |
 | `pyscenic` | GRN、ctx、AUCell | 19 / 202 | Python 3.10.22、pySCENIC 0.12.1 | [05 pySCENIC](05_pyscenic.md) |
 | `r` | Seurat 对象、文件读写、统计绘图 | 22 / 343 | R 4.5.3、Seurat 5.5.1、SCopeLoomR 0.13.0 | [06 R](06_r.md) |
@@ -112,7 +112,7 @@ bash 00_environment/07_check_updates.sh base python
 bash 00_environment/07_new_version.sh workflow_scenic_v2
 ```
 
-脚本先检查列出的 189 个文件，再用 GNU `cp --parents` 复制项目配置、01–44 的代码、说明、清单及测试源码和模拟输入。只复制 `files` 列表中的文件。不会带走 Git 历史、软件环境、正式输入、下载的原件、参考库、作业日志、分析和测试结果或历史目录。以后有新增文件要带入独立版本时，将其补入该列表。
+脚本先检查列出的 244 个文件，再用 GNU `cp --parents` 复制项目配置、01–53 的代码、说明、清单及测试源码和模拟输入。只复制 `files` 列表中的文件。不会带走 Git 历史、软件环境、正式输入、下载的原件、参考库、作业日志、分析和测试结果或历史目录。新目录先做[第 53 步只读复检](../05_tests/53_release.md)，通过后再安装。如需维护自己的版本，请同步更新导出列表、复检文件数和版本号。
 
 新副本包含 [01_reference](../01_reference/README.md)、[02_database](../02_database/README.md)、[03_expression](../03_expression/README.md) 和 [04_network](../04_network/README.md) 的说明与脚本。要复用原件，按参考数据的各步说明将 `--from-dir` 指向旧项目中该组原件所在的目录。复现[第 16 步注释](../02_database/docs/16_msu7_annotation.md)只需导入 08 的 `msu7`、11 的 `msu7_proteins` 和 15 的 `msu7_models`。复现[第 17 步 TF 编号统一](../02_database/docs/17_tf_ids.md#准备输入)时，另需导入第 08、11 步的其余八组编号资料。复现[第 18 步启动子提取](../02_database/docs/18_promoters.md#准备输入)时，用第 16 步的三组原件及本地生成的标准化注释即可。复现[第 19 步 motif 标准化](../02_database/docs/19_motifs.md#准备输入)时，使用第 17 步已经备齐的三库原件和本地生成的 TF 对应表。复现[第 20 步证据分级与筛选](../02_database/docs/20_motif_selection.md#准备输入)时，使用第 17、19 步结果及随仓库提供的清单，无需下载峰表。复现[第 21 步 Cluster-Buster 格式转换](../02_database/docs/21_clusterbuster.md#准备输入)时，只需第 20 步的入选矩阵和配对表。要用模拟序列试读，还需第 04 步的 `cbust`。
 
@@ -151,7 +151,9 @@ pwd
 
 检查完变动，再按[首页](../README.md)安装、查状态和逐项测试。发布新版本前请在新目录复测四个环境和文件交换，配套保留 `pixi.toml` 和 `pixi.lock`。要回到旧版，退出新环境的交互终端，返回原项目根目录即可。
 
-[第 29 步 Loom](../03_expression/docs/29_loom.md) 和[第 30–34 步网络推断](../04_network/README.md)依赖相同版本的表达数据、TF 名单和配套数据库。[第 35–44 步](../06_downstream/README.md)按需复用同批次结果。只验证环境和读写时可直接用[小型测试](../05_tests/README.md)。
+[第 29 步 Loom](../03_expression/docs/29_loom.md) 和[第 30–34 步网络推断](../04_network/README.md)依赖相同版本的表达数据、TF 名单和配套数据库。[第 35–44 步](../06_downstream/README.md)按需复用同批次结果。[第 45 步](../07_validation/README.md)复用第 27、34、42 步的结果及 DAP-seq 参考原件。[第 46 步](../07_validation/docs/46_dap_grades.md)需要第 45 步的峰表和同板信号结果。[第 47 步](../07_validation/docs/47_enrichment.md)另需重复序列区间、启动子和同一批表达输入，按匹配、打分及置换分别复检。[第 48 步](../07_validation/docs/48_motif_position.md)使用 base 和 r 环境，读取启动子、基因组、矩阵、正式注释、调控子及第 45、46 步结果。[第 49 步](../07_validation/docs/49_robustness.md)复用 base 和 r 环境及第 46–48 步结果。[第 50 步](../07_validation/docs/50_evidence_integration.md)使用 base 和 r 环境，整合同一批第 42、45–49 步的 17 份表格。[第 51 步](../07_validation/docs/51_validation_report.md)使用 r 环境绘图，用 base 环境生成中文报告和只读复检，需第 47–50 步的 11 份表格。只验证环境和读写时可直接用[小型测试](../05_tests/README.md)。
+
+[第 52 步](../05_tests/validation/README.md)在独立教学目录生成小型输入，复用现有环境、Loom 导出与第 45–51 步脚本。复制新版本时仅带走生成脚本、复检脚本、练习说明和答案。
 
 ## 遇到问题
 

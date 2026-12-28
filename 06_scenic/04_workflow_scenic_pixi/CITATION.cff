@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this workflow and the original methods and data sources you used."
+title: "Rice SCENIC workflow for Nipponbare MSU7"
+type: software
+authors:
+  - name: "zhongpengliu"
+    website: "https://github.com/zhongpengliu"
+version: "4.0.0rc1"
+repository-code: "https://github.com/zhongpengliu/rice-singlecell-workflow"
+abstract: "A Pixi-managed workflow for rice single-cell gene regulatory network analysis, promoter cisTarget construction, and assessment of candidate interactions with DAP-seq data."
+keywords:
+  - rice
+  - single-cell RNA-seq
+  - pySCENIC
+  - cisTarget
+  - DAP-seq

@@ -16,6 +16,7 @@ fi
 # 只复制下列源码和模拟输入。以后扩充项目时，在这里补充需要带走的文件。
 files=(
     .gitattributes .gitignore README.md pixi.toml pixi.lock
+    QUICKSTART.md WORKFLOW.md RESOURCES.md CHANGELOG.md CITATION.cff
     00_environment/{README.md,01_install_pixi.sh,02_init_pixi.md,02_init_pixi.sh}
     00_environment/03_{base.md,install_base.sh,test_base.sh}
     00_environment/04_{database.md,install_database.sh,install_database_tools.sh,test_database.sh}
@@ -58,8 +59,10 @@ files=(
     04_network/scripts/{read_regulons,33_score_aucell,check_aucell,34_export_regulons,check_regulons}.py
     04_network/docs/ctx.md
     04_network/scripts/{run_ctx,check_ctx,check_experimental_support}.py
-    05_tests/README.md
+    05_tests/{README.md,53_release.md,check_release.py}
     05_tests/network/make_downstream_example.py
+    05_tests/validation/{README.md,expected.tsv,52_make_example.py,52_make_expression.R}
+    05_tests/validation/{check_example_inputs.py,check_example_expression.R,check_example_results.py}
     05_tests/expression/{make_example,make_metacell_example,make_gene_filter_example,make_normalization_example}.R
     05_tests/database/{check_database.py,genes.fa,motifs.txt,motifs/motif_A.cb,motifs/motif_B.cb}
     05_tests/pyscenic/{check_result.py,make_example.py,motifs.tbl,tfs.txt}
@@ -73,6 +76,29 @@ files=(
     06_downstream/scripts/{39_rss,check_rss,40_csi,check_csi,41_modules,check_modules}.R
     06_downstream/scripts/{42_importance.py,check_importance.R,43_correlations.R,check_correlations.py}
     06_downstream/scripts/{44_pair.R,check_pair.py}
+    07_validation/{README.md,docs/45_dap_validation.md}
+    07_validation/scripts/{45_validate_dap.py,check_dap_validation.R,check_cold_coordinates.py}
+    07_validation/scripts/{45_control_signal.py,check_control_signal.py}
+    07_validation/docs/46_dap_grades.md
+    07_validation/scripts/{46_grade_dap.py,check_dap_grades.R}
+    07_validation/docs/47_enrichment.md
+    07_validation/scripts/{47_match_background.R,check_background_match.py}
+    07_validation/scripts/{47_score_background.py,check_background_dap.py}
+    07_validation/scripts/{47_permute.R,check_enrichment.R}
+    07_validation/docs/48_motif_position.md
+    07_validation/scripts/{48_scan_motifs.py,check_motif_sites.R}
+    07_validation/scripts/{48_summit_positions.py,check_summit_positions.R}
+    07_validation/scripts/{48_test_centrality.py,check_centrality.R}
+    07_validation/docs/49_robustness.md
+    07_validation/scripts/{49_scan_thresholds.py,check_scan_thresholds.R}
+    07_validation/scripts/{49_parameter_grid.py,check_parameter_grid.R}
+    07_validation/scripts/{49_fixed_peak_chance.py,check_fixed_peak_chance.R}
+    07_validation/scripts/{49_leave_tf_out.py,check_leave_tf_out.R}
+    07_validation/docs/50_evidence_integration.md
+    07_validation/scripts/{50_integrate_evidence.py,check_evidence_integration.R}
+    07_validation/docs/51_validation_report.md
+    07_validation/scripts/{51_validation_plots.R,validation_panels.R}
+    07_validation/scripts/{51_validation_report.py,check_validation_report.py}
 )
 for file in "${files[@]}"; do
     if [[ ! -f "$file" || ! -r "$file" || -L "$file" ]]; then

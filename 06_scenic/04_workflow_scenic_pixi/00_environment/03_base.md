@@ -1,13 +1,13 @@
 # 03 · 安装和测试 base
 
-`base` 是本项目在 Pixi 中定义的基础环境，负责文件下载、表格处理、压缩和 FASTA 检查。所有命令均从仓库根目录执行，安装和测试互相独立。
+`base` 是本项目在 Pixi 中定义的基础环境，负责文件下载、表格处理、压缩、FASTA 检查和 bigWig 信号读写。所有命令均从仓库根目录执行，安装和测试互相独立。
 
 ## 准备
 
 - 先完成 [01 安装 Pixi](README.md) 和 [02 核对项目](02_init_pixi.md)。本步在 Linux x86_64、glibc 2.28 和 Pixi 0.82.0 上验证。
 - 使用同一版本的 [pixi.toml](../pixi.toml) 和 [pixi.lock](../pixi.lock)。只有第二步的空清单无法安装本环境。
 - 需要项目目录的写入权限。首次安装需能访问 conda-forge 和 bioconda，或已有完整的软件包缓存。第一步的离线包只包含 Pixi 主程序。
-- 本版锁定 65 个包，压缩包合计约 140 MB。试装时环境目录约 574 MiB，实际新增占用取决于缓存和文件系统。
+- 本版锁定 66 个包，压缩包合计约 140 MB。试装时环境目录约 570 MiB，实际新增占用取决于缓存和文件系统。
 
 ## 安装
 
@@ -17,7 +17,7 @@
 bash 00_environment/03_install_base.sh
 ```
 
-脚本先用 `pixi list --locked` 核对清单，列出下表中的 10 个直接依赖，然后用 `pixi install --locked -e base` 安装。看到“base 安装完成”后，本步结束。
+脚本先用 `pixi list --locked` 核对清单，列出下表中的 11 个直接依赖，然后用 `pixi install --locked -e base` 安装。看到“base 安装完成”后，本步结束。
 
 | 用途 | 本版直接依赖与锁定版本 |
 | --- | --- |
@@ -27,6 +27,7 @@ bash 00_environment/03_install_base.sh
 | 文件获取 | Requests 2.34.2、wget 1.25.0、curl 8.24.0 |
 | 版本管理 | Git 2.56.1 |
 | 压缩与序列检查 | pigz 2.8、SeqKit 2.14.0 |
+| 信号轨道 | pyBigWig 0.3.24，用于第 45、47、52 步 |
 
 默认安装到项目内的 `.pixi/envs/base/`。不用 `conda activate base`。执行 [测试脚本](03_test_base.sh) 时也无需预先激活环境。
 
@@ -44,7 +45,7 @@ bash 00_environment/03_test_base.sh
 PASS  base 环境测试通过，2 条序列共 12 bp。
 ```
 
-这项测试只验证基础工具和文件处理，不涉及建库、R 或调控网络推断。
+这里检查 pyBigWig 的版本与加载位置。实际读写见[第 52 步](../05_tests/validation/README.md#52a)。旧版已经安装的 base 不包含该模块。升级请在[独立目录](07_management.md#在新目录维护)使用本版配套清单和锁文件重新安装。
 
 ## 日常使用
 

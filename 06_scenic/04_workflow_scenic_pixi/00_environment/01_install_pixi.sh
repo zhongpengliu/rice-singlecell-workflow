@@ -45,7 +45,7 @@ read_archive() {
     if (( $# == 1 )); then
         cat -- "$1"
     else
-        curl -q -fL --proto '=https' --connect-timeout 20 --max-time 900 "$url"
+        curl -q -fL --http1.1 --speed-limit 1 --speed-time 120 --proto '=https' --connect-timeout 20 --max-time 900 "$url"
     fi
 }
 

@@ -2,7 +2,7 @@
 channels = ["conda-forge", "bioconda"]
 name = "workflow_scenic"
 platforms = ["linux-64"]
-version = "0.1.0"
+version = "4.0.0rc1"
 
 [tasks]
 
@@ -20,6 +20,8 @@ curl = "*"
 git = "2.*"
 pigz = "*"
 seqkit = "2.*"
+# 第 45、47、52 步读写 bigWig，共用本环境的 Python 和锁文件。
+pybigwig = "==0.3.24"
 
 # Step 04 按建库工具的 Python 3.10 与 NumPy 1.21 组合单独解析。
 [feature.database.dependencies]

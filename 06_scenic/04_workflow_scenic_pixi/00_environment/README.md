@@ -1,5 +1,7 @@
 # 01 · 安装和使用 Pixi
 
+[项目首页](../README.md) · [快速入门](../QUICKSTART.md) · [步骤依赖](../WORKFLOW.md#步骤依赖) · [环境管理](07_management.md)
+
 Pixi 用来管理后续分析所需的软件。完成这一步，你会得到一个能在服务器上运行的 `pixi` 命令。脚本只处理 Pixi 本身，运行结束后停止。
 
 ## 开始前
@@ -22,6 +24,8 @@ ls 00_environment/01_install_pixi.sh
 ```bash
 bash 00_environment/01_install_pixi.sh
 ```
+
+在线安装使用 HTTPS 和 HTTP/1.1，连接超时 20 秒，总时限 900 秒。连续 120 秒速度低于每秒 1 字节时也会退出。中断后不会安装不完整的文件，确认网络正常后可单独重试，或使用下方的官方本地包。后续四个软件环境仍需访问软件源或使用预先准备的缓存。
 
 脚本优先查找 `$HOME/.pixi/bin/pixi`，再检查 `PATH` 中的 Pixi。
 

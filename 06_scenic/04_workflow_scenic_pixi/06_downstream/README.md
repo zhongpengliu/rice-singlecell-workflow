@@ -1,6 +1,6 @@
 # 06_downstream · 调控子活性与 TF–靶基因分析
 
-[项目首页](../README.md) · [网络推断](../04_network/README.md) · [无需正式库的练习](../05_tests/README.md#练习-aucell-和下游分析)
+[项目首页](../README.md) · [步骤依赖](../WORKFLOW.md#步骤依赖) · [网络推断](../04_network/README.md) · [无需正式库的练习](../05_tests/README.md#练习-aucell-和下游分析)
 
 使用本版 [R](../00_environment/06_r.md) 和 [pySCENIC](../00_environment/05_pyscenic.md) 环境。进入含 `pixi.toml` 的项目目录，每次运行一个脚本，确认自己的输出后独立复检。下表中的结果路径相对 `06_downstream/`。
 

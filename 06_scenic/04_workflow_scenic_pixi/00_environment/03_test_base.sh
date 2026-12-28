@@ -35,16 +35,21 @@ import numpy as np
 import pandas as pd
 import requests
 import yaml
+import pyBigWig
 
 # 确认没有借用系统软件或其他项目的环境。
 prefix = Path(".pixi/envs/base").resolve()
 if Path(sys.prefix).resolve() != prefix:
     sys.exit(f"Python 不属于当前 base：{sys.executable}")
 print("Python", sys.version.split()[0], sys.executable)
-for module in (pd, np, yaml, requests):
+for module in (pd, np, yaml, requests, pyBigWig):
     if not Path(module.__file__).resolve().is_relative_to(prefix):
         sys.exit(f"{module.__name__} 来自其他环境：{module.__file__}")
     print(module.__name__, module.__version__)
+
+# 45、47 和 52 步用同一个模块。轨道读写由第 52 步的独立示例测试。
+if pyBigWig.__version__ != "0.3.24":
+    sys.exit(f"pyBigWig 版本不符：{pyBigWig.__version__}")
 
 for name in ("wget", "curl", "git", "pigz", "seqkit"):
     path = shutil.which(name)

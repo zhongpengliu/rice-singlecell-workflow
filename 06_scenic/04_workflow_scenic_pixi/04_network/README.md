@@ -1,6 +1,6 @@
 # 04_network · 从表达矩阵到调控子活性
 
-[项目首页](../README.md) · [Loom 导出](../03_expression/docs/29_loom.md) · [小型测试](../05_tests/README.md) · [下游分析](../06_downstream/README.md)
+[项目首页](../README.md) · [步骤依赖](../WORKFLOW.md#步骤依赖) · [Loom 导出](../03_expression/docs/29_loom.md) · [小型测试](../05_tests/README.md) · [下游分析](../06_downstream/README.md)
 
 用 [pyscenic 环境](../00_environment/05_pyscenic.md) 在含 `pixi.toml` 和 `pixi.lock` 的项目目录运行。每个链接给出独立的处理、只读复检和 Slurm 命令。已有同名结果时仅复检。表中结果位置相对 `04_network/`。
 

@@ -1,6 +1,6 @@
 # 02_database · 水稻 cisTarget 数据库构建
 
-[仓库首页](../README.md) · [参考数据](../01_reference/README.md) · [16 基因注释](docs/16_msu7_annotation.md) · [17 TF 编号](docs/17_tf_ids.md) · [18 启动子](docs/18_promoters.md) · [19 motif](docs/19_motifs.md) · [20 证据分级](docs/20_motif_selection.md) · [21 格式转换](docs/21_clusterbuster.md) · [22 motif–TF 注释](docs/22_motif_annotations.md) · [23 排名库](docs/23_cistarget.md) · [24 验收与交付](docs/24_database_validation.md)
+[项目首页](../README.md) · [步骤依赖](../WORKFLOW.md#步骤依赖) · [参考数据](../01_reference/README.md) · [16 基因注释](docs/16_msu7_annotation.md) · [17 TF 编号](docs/17_tf_ids.md) · [18 启动子](docs/18_promoters.md) · [19 motif](docs/19_motifs.md) · [20 证据分级](docs/20_motif_selection.md) · [21 格式转换](docs/21_clusterbuster.md) · [22 motif–TF 注释](docs/22_motif_annotations.md) · [23 排名库](docs/23_cistarget.md) · [24 验收与交付](docs/24_database_validation.md)
 
 在 Linux 服务器含 `pixi.toml` 的项目目录执行。首次建库先准备[11 组原件](../01_reference/README.md#正式建库所需的原件)。每次运行一条命令，等作业结束并通过复检后再使用它的输出。已有结果时直接复检。
 
