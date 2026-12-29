@@ -1,6 +1,6 @@
 # 水稻单细胞调控网络分析 · Rice SCENIC
 
-**日本晴 MSU7 · Linux x86_64 · [v4.0.0](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0) · `scenic-v4-pixi`**
+**日本晴 MSU7 · Linux x86_64 · 基于 [v4.0.0](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0) · `scenic-v4-pixi`**
 
 从已注释的水稻单细胞 Seurat 对象出发，构建 metacell 表达矩阵，推断 TF–靶基因网络，计算调控子活性，用公开 DAP-seq 数据检查候选关系的体外结合证据。也可以从日本晴基因组、基因注释和 motif 原件开始构建 cisTarget 排名库。
 
@@ -8,7 +8,9 @@
 
 ## 从这里开始
 
-按[下载说明](QUICKSTART.md#找到项目)在新目录解压 `workflow_scenic_v4.0.0_source.zip`，进入 `workflow_scenic/`。也可检出 `v4.0.0` 标签，进入 `06_scenic/04_workflow_scenic_pixi/`。两种方式都应看到 `pixi.toml`、`pixi.lock`、`LICENSE.md` 和 `05_tests/53_release.md`。
+**本分支增加了[第 57–60 步样本核查](08_sample_audit/README.md)。** 需要核对 GSE232863 的细胞来源、样本间方差或 RSS 稳健性时，请[下载维护分支](QUICKSTART.md#下载含样本核查的维护分支)，进入 `06_scenic/04_workflow_scenic_pixi/`。原 v4.0.0 标签与发布附件仍保留首次发布时的内容。
+
+仅使用原版时，按[下载说明](QUICKSTART.md#找到项目)在新目录解压 `workflow_scenic_v4.0.0_source.zip`，进入 `workflow_scenic/`。也可检出 `v4.0.0` 标签，进入 `06_scenic/04_workflow_scenic_pixi/`。两种方式都应看到 `pixi.toml`、`pixi.lock`、`LICENSE.md` 和 `05_tests/53_release.md`。
 
 **如果 RAP–MSU 返回维护公告**，已有同版原件时按[离线方法](01_reference/docs/08_reference.md#离线导入)导入并单独复检。缺少该表时，可先完成第 52 步教学示例。
 
@@ -19,6 +21,7 @@
 | 分析自己的数据 | [核对 Seurat 对象和四份参考表](03_expression/docs/25_single_cell.md#输入要求)，再做 [25–29](03_expression/README.md)、[30–34](04_network/README.md) | Loom、GRN、调控子和活性矩阵 |
 | 比较器官、细胞类型或 TF | [35–44 下游分析](06_downstream/README.md) | 目标基因、活性分布、RSS、CSI、相关性 |
 | 检查体外结合证据 | [补齐实验附件](01_reference/README.md#可选-dap-seq-证据)，再做 [45–51](07_validation/README.md) | 逐条证据、筛选名单、网页与图册 |
+| 核对图谱的样本来源、重复和排名 | [57 追溯细胞数](08_sample_audit/README.md) → [58 复核方差](08_sample_audit/step58/README.md) → [59 检查稳健性](08_sample_audit/step59/README.md) | [60 交叉表、8 张图及综合报告](08_sample_audit/step60/README.md) |
 | 交付给另一位用户 | [53 创建独立副本和复检](05_tests/53_release.md) | 可单独分发的源码，另存模拟结果 |
 
 每个命令只做一项工作。处理成功后单独复检，确认通过再继续。输出目录已存在时先检查结果，重做请换新目录。源码包不包含个人数据、真实表达矩阵、原始附件、正式排名库或已安装的软件。
@@ -40,6 +43,10 @@ flowchart TD
   E --> I
   F --> I
   H --> I
+  E --> K["08 · 57–60 样本与重复核查"]
+  F --> K
+  G --> K
+  L["作者对象、文库元数据与 ARC 矩阵"] --> K
   A --> J["05 · 52 从模拟输入练习 45–51"]
 ```
 
@@ -61,6 +68,8 @@ flowchart TD
 详见[整合结果及适用范围](07_validation/docs/50_evidence_integration.md)和[分步测试范围](05_tests/README.md#本版复测范围)。模拟示例中的 4 条全条件稳健关系只用于验证程序。
 
 ## 引用与版本
+
+使用维护分支时请另记 `git rev-parse HEAD` 的提交号。环境版本仍为 `4.0.0`，仅凭它无法区分第 55 步的正式包与新增的样本核查代码。[第 56 步](05_tests/56_analysis.md)仅供已有两套迁移归档的维护者使用。
 
 引用本工作流时请保留[作者与版本信息](CITATION.cff)，并按各步骤说明分别引用实际使用的算法、数据库和实验研究。外部软件和数据的使用与分发按各自的原始条款执行。
 

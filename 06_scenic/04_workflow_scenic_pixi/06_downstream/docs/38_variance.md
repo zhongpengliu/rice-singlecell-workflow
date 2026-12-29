@@ -2,6 +2,8 @@
 
 [项目首页](../../README.md) · [模块目录](../README.md) · [处理脚本](../scripts/38_variance.R) · [独立复检](../scripts/check_variance.R)
 
+> 本批图谱的 `Rep1`、`Rep2` 在多个器官重复出现。原模型的 `replicate` 方差只反映这两个标签。解释生物学样本差异时，请看[第 58 步](../../08_sample_audit/step58/README.md)按唯一样本 ID 的复核，并区分奇异拟合和收敛警告。
+
 ## 准备输入
 
 使用第 33 步 `auc.csv` 和第 26 步 `metacells.tsv`。器官、细胞类型和重复编号各需至少两个有效水平。使用原始 `replicate` 标签，`Unknown` 作为一个细胞类型组。

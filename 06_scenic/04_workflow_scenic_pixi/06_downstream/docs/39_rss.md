@@ -2,6 +2,8 @@
 
 [项目首页](../../README.md) · [模块目录](../README.md) · [处理脚本](../scripts/39_rss.R) · [独立复检](../scripts/check_rss.R)
 
+> 本步给出合并后的特异性排名。若要判断原榜在两份重复以及不同权重下能否保留，请看[第 59 步](../../08_sample_audit/step59/README.md)。组别缺失时须单列无法比较的条目。
+
 ## 准备输入
 
 输入第 33 步 `auc.csv`、第 26 步 `metacells.tsv`。分别按器官和细胞类型分组。未知类型统一显示为 `Unknown`。

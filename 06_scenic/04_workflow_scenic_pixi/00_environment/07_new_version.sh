@@ -99,6 +99,28 @@ files=(
     07_validation/docs/51_validation_report.md
     07_validation/scripts/{51_validation_plots.R,validation_panels.R}
     07_validation/scripts/{51_validation_report.py,check_validation_report.py}
+    05_tests/{56_analysis.md,check_analysis_copy.py}
+    08_sample_audit/{.gitignore,README.md,docs/57_commands.md,tables/organ_map.tsv}
+    08_sample_audit/scripts/{57a_author.R,57b_sources.py,57c_coverage.py}
+    08_sample_audit/scripts/{57d_flag_leaf.py,check_author.R,check_coverage.R}
+    08_sample_audit/scripts/{check_flag_leaf.py,check_sources.py}
+    08_sample_audit/step58/{.gitignore,README.md,docs/58_commands.md}
+    08_sample_audit/step58/scripts/{58a_pairs.R,58b_fit.R,58c_boundary.R}
+    08_sample_audit/step58/scripts/{58d_review.R,check_boundary.R,check_fit.R}
+    08_sample_audit/step58/scripts/{check_pairs.py,check_reml.py}
+    08_sample_audit/step58/scripts/{check_review.py,read_rice.R}
+    08_sample_audit/step59/{.gitignore,README.md,docs/59_commands.md}
+    08_sample_audit/step59/scripts/{59a_composition.R,59b_differences.R,59b_origin.py}
+    08_sample_audit/step59/scripts/{59c_activity.R,59d_rss.R,59e_review.R}
+    08_sample_audit/step59/scripts/{59e_sensitivity.R,audit_tables.py,check_activity.py}
+    08_sample_audit/step59/scripts/{check_composition.py,check_differences.py,check_origin.py}
+    08_sample_audit/step59/scripts/{check_review.py,check_rss.py,check_sensitivity.py}
+    08_sample_audit/step59/scripts/{rss_functions.R,rss_math.py}
+    08_sample_audit/step60/{.gitignore,README.md,docs/60_commands.md}
+    08_sample_audit/step60/scripts/{60a_sources.py,60b_replicates.py,60c_robustness.py}
+    08_sample_audit/step60/scripts/{60d_cross.py,60e_report.py,check_cross.py}
+    08_sample_audit/step60/scripts/{check_replicates.py,check_report.py,check_robustness.py}
+    08_sample_audit/step60/scripts/{check_sources.py,inspect_figures.py,panel.py}
 )
 for file in "${files[@]}"; do
     if [[ ! -f "$file" || ! -r "$file" || -L "$file" ]]; then

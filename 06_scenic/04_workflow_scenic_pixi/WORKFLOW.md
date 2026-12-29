@@ -1,4 +1,4 @@
-# 操作手册 · 水稻 SCENIC 第 01–53 步
+# 操作手册 · 水稻 SCENIC 第 01–53 步与第 56–60 步
 
 [项目首页](README.md) · [第一次安装](QUICKSTART.md) · [资源与作业](RESOURCES.md) · [目录结构](#目录结构) · [发布复检](05_tests/53_release.md)
 
@@ -17,6 +17,12 @@
 | 45–51 验证 | 同一批次的 27、34、42，另配参考附件、序列和 motif 资料 | 完成 45 的峰表及信号核查后再分级。50 汇总 45–49，51 只用同批次的表格绘图 |
 | 52 教学 | base、pyscenic、r 及 SCopeLoomR | 模拟目录自带所需输入，独立练习 45–51，无需 08–44 的正式产物 |
 | 53 发布复检 | 现有源码和已安装的 base | 复制和只读复检分开做，新目录内逐项安装、测试 |
+| 54–55 仓库和发布 | [版本记录](CHANGELOG.md) | 使用者跳过 |
+| 56 迁移复检 | 原 RC1、原正式目录和两份归档 | 可选，只读核对第 56 步迁移 |
+| 57 来源 | 上游图谱、文库及 25、26、38 | 核对作者对象、样本对应、细胞去向和旗叶差额 |
+| 58 重复和方差 | 26、33、38、57 | 先检查配对，再分别拟合四种设计，复核边界并汇总 |
+| 59 组成和稳健性 | 25、26、33、35、39、57、58 及上游文库 | 核查重复差异、入图名单和 RSS 可比分母 |
+| 60 报告 | 35、38、39 和 57–59 | 分别绘制并复检四组图表，再单独生成和复检报告 |
 
 ## 选择起点
 
@@ -24,6 +30,8 @@
 | --- | --- |
 | 只有源码 | 先按[快速入门](QUICKSTART.md)准备环境，保留配套的 `pixi.toml` 和 `pixi.lock` |
 | 想先练习，不下载水稻原件 | [小矩阵、模拟 GRN 和 AUCell 下游示例](05_tests/README.md) |
+| 想追踪旗叶细胞数或复核重复设计 | [57 核查来源](08_sample_audit/README.md) · [58 分解样本方差](08_sample_audit/step58/README.md) |
+| 想知道排名是否受细胞组成影响 | [59 对照权重和样本范围](08_sample_audit/step59/README.md) · [60 样本核查报告](08_sample_audit/step60/README.md) |
 | 想练习第 45–51 步，没有正式结果 | [52 用 25 条模拟候选关系练习 DAP-seq 验证和报告](05_tests/validation/README.md) |
 | 需要从头建库 | [08、11、15 的 11 组原件](01_reference/README.md#正式建库所需的原件) → [16–24 建库与验收](02_database/README.md)。DAP-seq 附件可按需下载 |
 | 有已注释的 Seurat 对象和本版数据库 | [25–29 整理表达矩阵](03_expression/README.md) → [30–34 网络与活性](04_network/README.md) |
@@ -413,6 +421,19 @@ pixi run --locked --no-install --offline -e r Rscript --vanilla 03_expression/sc
 
 从现有项目运行[源码导出和独立复检](05_tests/53_release.md)。核对新源码后再在新目录安装环境。按[快速入门](QUICKSTART.md)重新检查软件、模拟结果和跨环境读写。正式复现还要准备有权使用的同版原件与输入。不要把这些文件混入源码包。
 
+## 54–56 · 版本交付与可选归档复检
+
+第 54、55 步为[仓库整理和 v4.0.0 发布记录](CHANGELOG.md)。第 56 步只供已保留特定两份历史归档的维护者[只读复检旧迁移](05_tests/56_analysis.md)。三项均可跳过，不影响本分支的样本核查。
+
+## 57–60 · 核查日本晴样本、活性与排名
+
+本模块可以独立于第 45–51 步开展。请从[维护分支](QUICKSTART.md#下载含样本核查的维护分支)安装并准备[正式输入](08_sample_audit/README.md#准备第-57-步输入)。各步的 `rice` 批次须一致。每次运行一条命令，通过对应复检后再继续。
+
+1. [57 核对来源与细胞数](08_sample_audit/docs/57_commands.md)。从论文、原始 RDS、ARC 和第 25、26 步的映射逐层追溯旗叶两份样本。
+2. [58 核对重复和模型](08_sample_audit/step58/docs/58_commands.md)。分别报告优化器诊断、边界分量和唯一样本 ID 模型。
+3. [59 改变权重与样本范围](08_sample_audit/step59/docs/59_commands.md)。观察第 35、39 步结论对组成和可比分组的敏感性。
+4. [60 绘图与独立复检](08_sample_audit/step60/docs/60_commands.md)。交叉表按唯一 Regulon 编号汇总，原榜条目按分组计数。完成后打开 `08_sample_audit/step60/report/rice/sample_audit.html` 或同名 PDF。
+
 ## 正式 ctx 入口与独立复检
 
 [04_network 使用说明](04_network/docs/ctx.md)给出[自有数据的命令](04_network/docs/ctx.md#用自己的数据)、[实验来源表](04_network/docs/ctx.md#实验来源表)和 [Slurm 示例](04_network/docs/ctx.md#提交到-slurm)。两条命令分别执行，不会自动进入下一步。
@@ -484,7 +505,7 @@ workflow_scenic/
 │   ├── ctx/                     motif 富集与候选靶基因
 │   ├── aucell/                  活性矩阵
 │   └── regulons/                完整成员和基因集
-├── 05_tests/                    模拟输入和软件测试
+├── 05_tests/                    模拟输入、软件测试、53 源码复检及 56 迁移复检
 │   ├── validation/              52 模拟输入、复检和教学答案
 │   ├── 53_release.md            发布副本复检说明
 │   ├── check_release.py         独立核对源码
@@ -509,6 +530,12 @@ workflow_scenic/
 │   ├── robustness/              参数敏感性与 TF 贡献
 │   ├── integration/             按关系整合证据和逐 TF 汇总
 │   └── report/                  可视化、绘图底表和离线中文报告
+├── 08_sample_audit/             57–60 图谱样本核查
+│   ├── scripts/                  57 来源、细胞数与旗叶核查
+│   ├── tables/                   器官和论文计数对应表
+│   ├── step58/                   生物学重复与方差模型
+│   ├── step59/                   细胞组成、样本范围与排名
+│   └── step60/                   图件、交叉表和中文报告
 ├── .pixi/                       本机环境
 ├── tools/                       本机安装的附加工具
 └── versions/                    本机保留的历史源码

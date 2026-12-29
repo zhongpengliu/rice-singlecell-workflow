@@ -6,11 +6,35 @@
 
 ## 找到项目
 
-**只选下面一种方法。** 建议使用独立源码包。已经进入含 `pixi.toml` 的 v4.0.0 目录时，可直接[核对平台和文件](#核对平台和文件)。旧版及其结果请留在原处。
+**只选下面一种方法。** 要做样本核查，选维护分支。只做原第 01–53 步，可选 v4.0.0 独立包或标签。已经进入含 `pixi.toml` 的 v4.0.0 目录时，可直接[核对平台和文件](#核对平台和文件)。旧版及其结果请留在原处。
+
+### 下载含样本核查的维护分支
+
+在可写目录运行，确保 `rice-scenic-audit/` 尚不存在。
+
+```bash
+git clone --branch scenic-v4-pixi --single-branch --depth 1 https://github.com/zhongpengliu/rice-singlecell-workflow.git rice-scenic-audit
+```
+
+```bash
+cd rice-scenic-audit/06_scenic/04_workflow_scenic_pixi
+```
+
+记录当前提交，确认能看到核查模块，然后跳到[核对平台和文件](#核对平台和文件)。
+
+```bash
+git rev-parse HEAD
+```
+
+```bash
+ls 08_sample_audit/README.md 08_sample_audit/step60/README.md
+```
+
+首次安装仍按下方四个环境逐项测试。准备正式分析时先查看[第 57 步输入表](08_sample_audit/README.md#准备第-57-步输入)。已保存的 v4.0.0 项目请保留在原处。不要把新分支直接覆盖到原目录。
 
 ### 从 GitHub 下载
 
-打开 [v4.0.0 发布页](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0)，从 Assets 下载 **`workflow_scenic_v4.0.0_source.zip`**。把文件放进服务器上新建的空目录，进入该目录。确认里面没有 `workflow_scenic/` 后再解压。需要 `unzip`，也可在本机解压后连同隐藏文件完整上传。
+以下方法获取原正式版，包含第 01–53 步。打开 [v4.0.0 发布页](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0)，从 Assets 下载 **`workflow_scenic_v4.0.0_source.zip`**。把文件放进服务器上新建的空目录，进入该目录。确认里面没有 `workflow_scenic/` 后再解压。需要 `unzip`，也可在本机解压后连同隐藏文件完整上传。
 
 ```bash
 unzip -n workflow_scenic_v4.0.0_source.zip
@@ -20,7 +44,7 @@ unzip -n workflow_scenic_v4.0.0_source.zip
 cd workflow_scenic
 ```
 
-独立源码包含 245 个文件。`example.zip` 结尾的附件是模拟练习结果，另两个 HTML 和 PDF 附件可直接查看。GitHub 自动生成的 Source code 压缩包包含仓库其他项目，解压后请进入其中的 `06_scenic/04_workflow_scenic_pixi/`。
+v4.0.0 的独立源码包含 245 个文件。`example.zip` 结尾的附件是模拟练习结果，另两个 HTML 和 PDF 附件可直接查看。GitHub 自动生成的 Source code 压缩包包含仓库其他项目，解压后请进入其中的 `06_scenic/04_workflow_scenic_pixi/`。
 
 ### 使用 Git 固定版本
 

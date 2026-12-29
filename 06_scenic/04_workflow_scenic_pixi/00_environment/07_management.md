@@ -112,7 +112,7 @@ bash 00_environment/07_check_updates.sh base python
 bash 00_environment/07_new_version.sh workflow_scenic_v2
 ```
 
-脚本先检查列出的 245 个文件，再用 GNU `cp --parents` 复制项目配置、01–53 的代码、说明、清单、[许可及适用范围](../LICENSE.md)、测试源码和模拟输入。只复制 `files` 列表中的文件。不会带走 Git 历史、软件环境、正式输入、下载的原件、参考库、作业日志、分析和测试结果或历史目录。新目录先做[第 53 步只读复检](../05_tests/53_release.md)，通过后再安装。如需维护自己的版本，请同步更新导出列表、复检文件数和版本号。
+本维护分支先检查列出的 307 个文件，再用 GNU `cp --parents` 复制项目配置、第 01–53 步和[第 56 步](../05_tests/56_analysis.md)、[第 57–60 步](../08_sample_audit/README.md)的代码、说明、清单、[许可及适用范围](../LICENSE.md)、测试源码和模拟输入。只复制 `files` 列表中的文件。不会带走 Git 历史、软件环境、正式输入、下载的原件、参考库、作业日志、分析和测试结果或历史目录。新目录先做[第 53 步只读复检](../05_tests/53_release.md)，通过后再安装。如需维护自己的版本，请同步更新导出列表、复检文件数和版本号。
 
 新副本包含 [01_reference](../01_reference/README.md)、[02_database](../02_database/README.md)、[03_expression](../03_expression/README.md) 和 [04_network](../04_network/README.md) 的说明与脚本。要复用原件，按参考数据的各步说明将 `--from-dir` 指向旧项目中该组原件所在的目录。复现[第 16 步注释](../02_database/docs/16_msu7_annotation.md)只需导入 08 的 `msu7`、11 的 `msu7_proteins` 和 15 的 `msu7_models`。复现[第 17 步 TF 编号统一](../02_database/docs/17_tf_ids.md#准备输入)时，另需导入第 08、11 步的其余八组编号资料。复现[第 18 步启动子提取](../02_database/docs/18_promoters.md#准备输入)时，用第 16 步的三组原件及本地生成的标准化注释即可。复现[第 19 步 motif 标准化](../02_database/docs/19_motifs.md#准备输入)时，使用第 17 步已经备齐的三库原件和本地生成的 TF 对应表。复现[第 20 步证据分级与筛选](../02_database/docs/20_motif_selection.md#准备输入)时，使用第 17、19 步结果及随仓库提供的清单，无需下载峰表。复现[第 21 步 Cluster-Buster 格式转换](../02_database/docs/21_clusterbuster.md#准备输入)时，只需第 20 步的入选矩阵和配对表。要用模拟序列试读，还需第 04 步的 `cbust`。
 

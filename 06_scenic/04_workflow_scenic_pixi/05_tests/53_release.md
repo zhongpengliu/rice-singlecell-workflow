@@ -20,7 +20,7 @@ bash 00_environment/07_new_version.sh workflow_scenic_check
 pixi run --locked --no-install --offline -e base python -I -B 05_tests/check_release.py ../workflow_scenic_check
 ```
 
-预期末行为 `PASS  53  4.0.0  245 个文件。` 并提示可以安装。复检脚本按源码类型独立查找文件，逐份比较内容和执行权限，拒绝额外目录、符号链接和硬链接到原文件的副本。另查 Python 和 Bash 语法、文档的本地相对路径、引用版本以及四个环境的锁定记录。
+维护分支包含[第 56 步工具](56_analysis.md)和[第 57–60 步样本核查](../08_sample_audit/README.md)，共 307 个文件。预期末行为 `PASS  53  4.0.0  307 个文件。` 并提示可以安装。复检脚本按源码类型独立查找文件，逐份比较内容和执行权限，拒绝额外目录、符号链接和硬链接到原文件的副本。另查 Python 和 Bash 语法、文档的本地相对路径、引用版本以及四个环境的锁定记录。
 
 [v4.0.0 正式版](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0)的独立源码包与标签下的工作流子目录都包含 [LICENSE.md](../LICENSE.md)，共 245 个文件。此前的第 53 步独立源码包是 244 个文件。请用各自版本的脚本和清单复检。
 

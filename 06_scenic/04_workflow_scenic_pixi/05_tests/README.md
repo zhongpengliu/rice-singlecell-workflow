@@ -10,6 +10,10 @@
 
 **这些示例使用不同的输入，彼此独立。** 前两节和 AUCell 教学示例不需要下载水稻参考基因组。第 30 步的真实 TF 覆盖和第 32 步的正式 ctx 另需本版数据库。
 
+## 选择复检范围
+
+[第 53 步](53_release.md)检查新导出的完整源码。[第 56 步](56_analysis.md)只检查历史迁移的正式副本，首次使用请跳过。[第 57–60 步](../08_sample_audit/README.md)有各自的独立复检脚本，依赖对应的真实图谱输入，第 52 步的 DAP-seq 示例没有这些文件。
+
 ## 验证 Loom
 
 1. 生成[第 28 步](../03_expression/docs/28_normalization.md#小型示例)的计数和基因去留表。已有 `05_tests/results/expression/normalization_input/` 时复用。

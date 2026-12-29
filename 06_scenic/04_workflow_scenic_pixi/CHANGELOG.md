@@ -2,6 +2,15 @@
 
 [项目首页](README.md) · [快速入门](QUICKSTART.md) · [发布复检](05_tests/53_release.md)
 
+## scenic-v4-pixi · 正式版之后的维护更新
+
+[下载维护分支](QUICKSTART.md#下载含样本核查的维护分支) · [样本核查入口](08_sample_audit/README.md)
+
+- 第 56 步提供[迁移复检](05_tests/56_analysis.md)。脚本从参数读取原正式目录，只比较已有归档。
+- 第 57–60 步追溯八个器官的样本和细胞数，复核第 38 步的重复设计，再检查细胞组成、活性和 RSS，最后在本地生成图表、交叉表和报告。保留原分析入口及算法。核查代码含本批次的参照数字和解读文字。
+- [第 07 步源码导出](00_environment/07_management.md#在新目录维护)和[第 53 步复检](05_tests/53_release.md)现覆盖 307 个文件。未更改第 01–53 步的分析参数、`pixi.lock`、MIT 许可范围或 v4.0.0 已发布附件。
+- 该更新尚未另发版本。引用时请同时记录维护分支的提交号。旧标签只含原始发布内容。
+
 ## v4.0.0 · 正式版
 
 [发布页与附件](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0) · [安装与运行](QUICKSTART.md#找到项目) · [离线导入 RAP–MSU](01_reference/docs/08_reference.md#离线导入) · [代码许可](LICENSE.md)
