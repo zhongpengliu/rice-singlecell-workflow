@@ -16,6 +16,21 @@
 | [59 稳健性](08_sample_audit/step59/docs/59_commands.md) | 1 | 4–9G | 文库复检会逐块解压 Matrix Market 文本 |
 | [60 图表和报告](08_sample_audit/step60/README.md#计算节点依赖) | 1 | 4G | 需另备系统 SVG、PDF 工具和字体 |
 
+## 第 61–67 步候选与交付
+
+09 V2 的 [27 份直接输入](09_candidate_prioritization/v2/docs/inputs.md)约 405 MB。若使用已经验收的上游目录，这些文件已在原处，通常不必为 09 再复制。一次完整的 09 结果约 247 MB，包含 43 张表、24 个图件和 2 个报告文件。另需为环境和临时文件留出空间。
+
+| 任务 | 单项 CPU | 参考申请内存 | 说明 |
+|---|---:|---:|---|
+| [61 排序](09_candidate_prioritization/v2/step61_ranking/README.md) | 1 | 4–8G | 按第 50 步主键与样本核查表连接 |
+| [62 表达核查](09_candidate_prioritization/v2/step62_expression_support/README.md) | 1 | 计算 8G，R 复检 12G | 分别提交全局、器官、细胞类型。三项都通过后再汇总 |
+| [63 匹配与稳健性](09_candidate_prioritization/v2/step63_robustness/README.md)及[64 分级](09_candidate_prioritization/v2/step64_integration/README.md) | 1 | 6–8G | 处理与复检分开，不能把置换次数当作独立样本数 |
+| [65 图件](09_candidate_prioritization/v2/step65_visualization/docs/65_methods.md) | 1 | 4G | 需要系统矢量图和 PDF 工具、中文和西文字体，包括 Liberation Mono |
+| [66 验收](09_candidate_prioritization/v2/step66_review/README.md) | 1 | 4G | 只读。若指定另一份项目作为对照，两侧文件都需可读 |
+| [67 源码检查](05_tests/67_integration.md) | 1 | 常规终端 | 只核对清洁工作流源码，不提交计算作业 |
+
+以上为单项任务的参考申请量，不能作为计算资源峰值。先用[统一命令](09_candidate_prioritization/v2/docs/commands.md)核对路径和运行名。第 67 步检查不能在已生成结果或已安装环境的目录中直接运行，先导出独立副本。
+
 ## 软件和空间
 
 测试平台为 Linux x86_64、glibc 2.28、Pixi 0.82.0。项目锁定 `linux-64`。第 01 步能安装其他架构的 Pixi，完整工作流目前只在上述平台复测。请确认登录节点和计算节点都能读写同一项目，执行程序的分区允许执行二进制文件。

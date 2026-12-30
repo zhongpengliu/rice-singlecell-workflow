@@ -4,6 +4,8 @@
 
 使用第 57–59 步的 `rice` 结果整理 8 张图、1 张按 Regulon 编号汇总的交叉表和 10 页中文报告。独立复检还读取第 35、38、39 步等原表。标题、部分解读和验收断言针对这批图谱。更换输入时须逐项核对正文、样本范围、阈值及分母。
 
+[下一项可选分析](../../09_candidate_prioritization/README.md)使用本步 `cross/rice/regulons.tsv` 和前面的分组结果。只读报告时无须继续。
+
 ## 计算节点依赖
 
 使用已有 Pixi 环境和节点上的图形工具。绘图、交叉统计与报告汇编用 `base` 的 Python 和 pandas。独立复检用 `pyscenic` 的 Python、pandas、NumPy 和 Pillow，只用其中的图像和表格处理包。全程离线，不调用推断网络的命令。

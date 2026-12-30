@@ -12,6 +12,8 @@
 
 ## 选择复检范围
 
+[第 67 步](67_integration.md)核对干净源码和上游脚本映射。[第 66 步](../09_candidate_prioritization/v2/step66_review/README.md)检查候选模块的已有结果。没有正式图谱时只做软件测试和教学练习。
+
 [第 53 步](53_release.md)检查新导出的完整源码。[第 56 步](56_analysis.md)只检查历史迁移的正式副本，首次使用请跳过。[第 57–60 步](../08_sample_audit/README.md)有各自的独立复检脚本，依赖对应的真实图谱输入，第 52 步的 DAP-seq 示例没有这些文件。
 
 ## 验证 Loom

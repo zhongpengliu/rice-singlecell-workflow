@@ -29,6 +29,9 @@ bash 00_environment/05_install_pyscenic.sh
 
 ## 测试 GRN
 
+本次维护只调整这里的小型 GRN 测试。子进程用 `spawn` 启动，避免部分 Linux 节点在计算完毕后仍等待退出。继续调用环境内的原版 `arboreto_with_multiprocessing.py`，保留单 worker、GRNBoost2 和种子 1。程序仍需成功退出并通过权重复检。正式第 31 步使用自己的 Dask 集群与种子 42，不受这一改动影响。
+
+
 ```bash
 bash 00_environment/05_test_pyscenic.sh grn
 ```

@@ -1,4 +1,4 @@
-# 操作手册 · 水稻 SCENIC 第 01–53 步与第 56–60 步
+# 操作手册 · 水稻 SCENIC 第 01–53 步与第 56–67 步
 
 [项目首页](README.md) · [第一次安装](QUICKSTART.md) · [资源与作业](RESOURCES.md) · [目录结构](#目录结构) · [发布复检](05_tests/53_release.md)
 
@@ -23,6 +23,8 @@
 | 58 重复和方差 | 26、33、38、57 | 先检查配对，再分别拟合四种设计，复核边界并汇总 |
 | 59 组成和稳健性 | 25、26、33、35、39、57、58 及上游文库 | 核查重复差异、入图名单和 RSS 可比分母 |
 | 60 报告 | 35、38、39 和 57–59 | 分别绘制并复检四组图表，再单独生成和复检报告 |
+| 61–66 候选与报告 | 02、03、04、06、07、08 的 [27 份输入](09_candidate_prioritization/v2/docs/inputs.md) | 逐步排序、表达核查、匹配、分级、绘图和独立验收 |
+| 67 交付检查 | [未安装的整合源码](05_tests/67_integration.md) | 不依赖分析数据，不启动其他步骤 |
 
 ## 选择起点
 
@@ -37,6 +39,7 @@
 | 有已注释的 Seurat 对象和本版数据库 | [25–29 整理表达矩阵](03_expression/README.md) → [30–34 网络与活性](04_network/README.md) |
 | 想检查预测靶基因或比较器官与细胞类型 | [35–44 下游分析](06_downstream/README.md) · [指标和适用范围](06_downstream/README.md#读表与解释) |
 | 想核对候选关系是否有同一 TF 的体外结合证据 | [45 日本晴 DAP-seq 验证](07_validation/README.md) · [逐边检查与同板对照](07_validation/docs/45_dap_validation.md) |
+| 已完成正式结合验证和样本核查 | [61–66 候选模块](09_candidate_prioritization/README.md)和[查阅说明](09_candidate_prioritization/v2/step64_integration/docs/64_rules.md) |
 | 已完成峰顶和同板信号核对 | [46 证据分级与筛选](07_validation/docs/46_dap_grades.md) · [独立复检](07_validation/scripts/check_dap_grades.R) |
 | 已有第 46 步等级，希望比较相近背景的命中率 | [47 匹配背景与置换富集验证](07_validation/docs/47_enrichment.md) |
 | 想核对预测位点到两个 DAP-seq 峰顶的距离 | [48 motif 与峰顶位置一致性验证](07_validation/docs/48_motif_position.md) |
@@ -50,7 +53,7 @@
 
 ## 从这里开始
 
-按[下载说明](QUICKSTART.md#找到项目)在新目录展开 v4.0.0 独立源码包，或使用同名 Git 标签下的 `06_scenic/04_workflow_scenic_pixi/`。不要混用不同版本的脚本、清单和结果。
+按[下载说明](QUICKSTART.md#找到项目)选择版本。要用完整的 00–09，请在独立目录展开整合包，或使用同时含第 66、67 步入口的仓库副本。原标签和附件只含 01–53。不要混用不同版本的脚本、清单和结果。
 
 以下文档中的项目根目录和仓库根目录均指这个含 `pixi.toml` 的目录。完整路径不能含空格、其他空白字符或冒号，以免 R 软件库无法加载。安装 Pixi 后按[日常使用说明](00_environment/README.md#验证与日常使用)让当前终端和计算节点能找到 `pixi`。已有环境可直接看[管理和复测](00_environment/07_management.md)。
 
@@ -427,12 +430,45 @@ pixi run --locked --no-install --offline -e r Rscript --vanilla 03_expression/sc
 
 ## 57–60 · 核查日本晴样本、活性与排名
 
-本模块可以独立于第 45–51 步开展。请从[维护分支](QUICKSTART.md#下载含样本核查的维护分支)安装并准备[正式输入](08_sample_audit/README.md#准备第-57-步输入)。各步的 `rice` 批次须一致。每次运行一条命令，通过对应复检后再继续。
+本模块可以独立于第 45–51 步开展。请按[安装入口](QUICKSTART.md#找到项目)选用含 08 的版本并准备[正式输入](08_sample_audit/README.md#准备第-57-步输入)。各步的 `rice` 批次须一致。每次运行一条命令，通过对应复检后再继续。
 
 1. [57 核对来源与细胞数](08_sample_audit/docs/57_commands.md)。从论文、原始 RDS、ARC 和第 25、26 步的映射逐层追溯旗叶两份样本。
 2. [58 核对重复和模型](08_sample_audit/step58/docs/58_commands.md)。分别报告优化器诊断、边界分量和唯一样本 ID 模型。
 3. [59 改变权重与样本范围](08_sample_audit/step59/docs/59_commands.md)。观察第 35、39 步结论对组成和可比分组的敏感性。
 4. [60 绘图与独立复检](08_sample_audit/step60/docs/60_commands.md)。交叉表按唯一 Regulon 编号汇总，原榜条目按分组计数。完成后打开 `08_sample_audit/step60/report/rice/sample_audit.html` 或同名 PDF。
+
+## 61–66 · 在本批日本晴图谱上整理候选
+
+请在含 `09_candidate_prioritization/v2/` 的项目副本中运行。先按[第 66 步输入清单](09_candidate_prioritization/v2/docs/inputs.md)确认同一批次的 27 份文件可用。08 的交叉表和 07 的逐边整合表缺一不可。09 模块不读取原版 09 结果来替代缺失的输入。只在显式要求比较旧版时使用 `--legacy`。
+
+```bash
+python3 -I -B 09_candidate_prioritization/v2/step66_review/scripts/check_inputs.py
+```
+
+看到 `PASS 66 inputs` 后按[32 条独立命令](09_candidate_prioritization/v2/docs/commands.md)处理和复检。正式批次用 `rice`，重算可以从第 61 步开始统一换新名称。09 内部通过 `TF + target` 关联关系，分组时还要同时指定器官和原始细胞类型。
+
+| 步骤 | 上游 | 核查重点 | 输出位置，均在 `09_candidate_prioritization/v2/` 下 |
+|---|---|---|---|
+| [61](09_candidate_prioritization/v2/step61_ranking/README.md) | 结合实验、样本设计、排名和网络成员 | 保留原实验覆盖及不完全可评估的记录 | `step61_ranking/ranking/rice/` |
+| [62](09_candidate_prioritization/v2/step62_expression_support/README.md) | 61、26、29、33、43、50、57、59 | 全局、器官、同一器官内的类型分开检查。先完成三个范围再汇总 | `step62_expression_support/review/rice/` |
+| [63](09_candidate_prioritization/v2/step63_robustness/README.md) | 61–62 核查后的关系和表达统计 | 27 组门槛、同 TF 匹配、两种权重以及分层置换 | `step63_robustness/comparison/rice/` |
+| [64](09_candidate_prioritization/v2/step64_integration/README.md) | 20、47、50、57–59 与 61–63 | 逐关系与逐组证据分开。总体置换 P 值不能分配给单条关系 | `step64_integration/graded/rice/` |
+| [65](09_candidate_prioritization/v2/step65_visualization/README.md) | 64 的正式表及早期复检依据 | 8 张图、10 页 PDF 和可离线查看的网页 | `step65_visualization/report/rice/` |
+| [66](09_candidate_prioritization/v2/step66_review/README.md) | 61–65 全部已复检的结果 | 69 个文件、成员、顺序和分母。另有显式跨版本对照 | 只读，不输出新分级 |
+
+同一运行名的 09 结果全部生成后再做整体验收。
+
+```bash
+pixi run --locked --no-install --offline -e base python -E -s -B 09_candidate_prioritization/v2/step66_review/scripts/check_module.py rice
+```
+
+## 67 · 发布前整合
+
+[第 67 步](05_tests/67_integration.md)核对公开源码边界、软件版本和模块入口。在干净目录执行，不需要真实数据。已有分析结果时先按[第 07 步](00_environment/07_management.md#在新目录维护)创建同级副本，在原目录做[第 53 步](05_tests/53_release.md)比对，然后进入副本执行源码检查。该步骤不会创建提交、标签或发布附件。
+
+```bash
+python3 -I -B 05_tests/check_public_source.py
+```
 
 ## 正式 ctx 入口与独立复检
 
@@ -536,6 +572,14 @@ workflow_scenic/
 │   ├── step58/                   生物学重复与方差模型
 │   ├── step59/                   细胞组成、样本范围与排名
 │   └── step60/                   图件、交叉表和中文报告
+├── 09_candidate_prioritization/
+│   └── v2/                     61–66 使用相同运行名
+│       ├── step61_ranking/              候选关系与 RSS 背景
+│       ├── step62_expression_support/   全局、器官和细胞类型
+│       ├── step63_robustness/           参数、匹配和置换
+│       ├── step64_integration/          证据对齐与分级
+│       ├── step65_visualization/        网络图与综合报告
+│       └── step66_review/               输入、模块及版本验收
 ├── .pixi/                       本机环境
 ├── tools/                       本机安装的附加工具
 └── versions/                    本机保留的历史源码

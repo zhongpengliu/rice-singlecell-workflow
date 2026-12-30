@@ -15,13 +15,21 @@ import yaml
 def source_files(root):
     patterns = [
         ".gitignore", ".gitattributes", "*.md", "CITATION.cff", "pixi.toml", "pixi.lock",
-        "00_environment/*.sh", "00_environment/*.md", "0?_*/README.md",
-        "0?_*/docs/*.md", "0?_*/scripts/*.py", "0?_*/scripts/*.R", "0?_*/tables/*.tsv",
+        "00_environment/*.sh", "00_environment/*.md", "0[0-8]_*/README.md",
+        "0[0-8]_*/docs/*.md", "0[0-8]_*/scripts/*.py", "0[0-8]_*/scripts/*.R", "0[0-8]_*/tables/*.tsv",
         "05_tests/53_release.md", "05_tests/check_release.py",
         "05_tests/56_analysis.md", "05_tests/check_analysis_copy.py",
         "08_sample_audit/.gitignore", "08_sample_audit/step*/.gitignore",
         "08_sample_audit/step*/README.md", "08_sample_audit/step*/docs/*.md",
         "08_sample_audit/step*/scripts/*.py", "08_sample_audit/step*/scripts/*.R",
+        "05_tests/67_integration.md", "05_tests/check_public_source.py",
+        "09_candidate_prioritization/.gitignore", "09_candidate_prioritization/README.md",
+        "09_candidate_prioritization/v2/.gitignore", "09_candidate_prioritization/v2/README.md",
+        "09_candidate_prioritization/v2/docs/*.md", "09_candidate_prioritization/v2/step*/.gitignore",
+        "09_candidate_prioritization/v2/step*/README.md", "09_candidate_prioritization/v2/step*/docs/*_rules.md",
+        "09_candidate_prioritization/v2/step65_visualization/docs/65_methods.md",
+        "09_candidate_prioritization/v2/step*/scripts/*.py", "09_candidate_prioritization/v2/step*/scripts/*.R",
+        "09_candidate_prioritization/v2/step65_visualization/scripts/report65.html",
         "05_tests/validation/*.md", "05_tests/validation/expected.tsv",
         "05_tests/database/genes.fa", "05_tests/database/motifs.txt",
         "05_tests/database/motifs/*.cb", "05_tests/pyscenic/tfs.txt",
@@ -34,8 +42,8 @@ def source_files(root):
 
 def check_copy(root, copy):
     expected = source_files(root)
-    if len(expected) != 307:
-        sys.exit(f"FAIL  原项目应有 307 份源码文件，实际找到 {len(expected)} 份。请确认版本。")
+    if len(expected) != 368:
+        sys.exit(f"FAIL  原项目应有 368 份源码文件，实际找到 {len(expected)} 份。请确认版本。")
     folders = {folder for name in expected for folder in name.parents}
     for p in copy.rglob("*"):
         name = p.relative_to(copy)

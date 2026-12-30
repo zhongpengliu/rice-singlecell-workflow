@@ -4,6 +4,8 @@
 
 没有正式结果时，先用[第 52 步练习](../05_tests/validation/README.md)验证软件和读表方法。教学批次 `demo52` 在 `05_tests/results/` 下独立运行，切勿与正式批次合并。
 
+正式批次完成[第 50 步](docs/50_evidence_integration.md)后，保留逐边、匹配、位置和分级原表。需要结合表达与样本设计时，另完成[第 57–60 步](../08_sample_audit/README.md)，再核对[09 的输入与生成脚本](../09_candidate_prioritization/v2/docs/inputs.md)。第 51 步的图件不是 09 的输入。
+
 ## 第 51 步 · 验证结果可视化与汇总报告
 
 [命令和读图说明](docs/51_validation_report.md) · [51A 绘图](scripts/51_validation_plots.R) · [绘图函数](scripts/validation_panels.R) · [51B 报告](scripts/51_validation_report.py) · [独立复检](scripts/check_validation_report.py)

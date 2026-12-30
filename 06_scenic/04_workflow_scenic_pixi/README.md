@@ -1,56 +1,61 @@
-# 水稻单细胞调控网络分析 · Rice SCENIC
+# Rice SCENIC · 日本晴单细胞调控网络分析
 
-**日本晴 MSU7 · Linux x86_64 · 基于 [v4.0.0](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0) · `scenic-v4-pixi`**
+**第 67 步整合候选，尚未单独发布**　·　日本晴 MSU7　·　Linux x86_64　·　Pixi 锁定环境 4.0.0
 
-从已注释的水稻单细胞 Seurat 对象出发，构建 metacell 表达矩阵，推断 TF–靶基因网络，计算调控子活性，用公开 DAP-seq 数据检查候选关系的体外结合证据。也可以从日本晴基因组、基因注释和 motif 原件开始构建 cisTarget 排名库。
+[快速入门](QUICKSTART.md)　·　[完整操作手册](WORKFLOW.md)　·　[资源与作业](RESOURCES.md)　·　[版本变化](CHANGELOG.md)　·　[发布前检查](05_tests/67_integration.md)
 
-[快速入门](QUICKSTART.md)　·　[完整操作手册](WORKFLOW.md)　·　[服务器资源](RESOURCES.md)　·　[版本变化](CHANGELOG.md)　·　[发布复检](05_tests/53_release.md)
+从已注释的水稻 Seurat 对象构建 metacell 表达矩阵、推断 TF 与靶基因网络、计算 Regulon 活性。若要复核这批日本晴图谱，可进一步结合 DAP-seq 和样本设计，按证据分级并生成可查询的网络报告。
 
 ## 从这里开始
 
-**本分支增加了[第 57–60 步样本核查](08_sample_audit/README.md)。** 需要核对 GSE232863 的细胞来源、样本间方差或 RSS 稳健性时，请[下载维护分支](QUICKSTART.md#下载含样本核查的维护分支)，进入 `06_scenic/04_workflow_scenic_pixi/`。原 v4.0.0 标签与发布附件仍保留首次发布时的内容。
+| 手头的材料 | 建议入口 | 完成后检查 |
+|---|---|---|
+| 只有源码，想验证安装 | [00 安装软件](QUICKSTART.md#准备软件) → [05 用 25 条模拟关系练习](05_tests/validation/README.md) | 模拟 45–51 的 HTML 和 PDF。无需正式图谱 |
+| 参考基因组、注释和 motif 原件 | [01 准备建库文件](01_reference/README.md#正式建库所需的原件) → [02 构建和验收 cisTarget](02_database/README.md) | 筛选版排名库、注释表、可用 TF 名单 |
+| 已注释的 Seurat 对象及配套数据库 | [03 表达矩阵与 Loom](03_expression/README.md) → [04 网络、ctx 与 AUCell](04_network/README.md) → [06 下游分析](06_downstream/README.md) | 调控子、活性、RSS、网络成员与表达相关 |
+| 正式网络和实验资料 | [07 结合验证](07_validation/README.md)与[08 样本核查](08_sample_audit/README.md) | 第 50 步逐对证据、第 57–60 步样本核查表和两个模块各自的报告 |
+| 已核查的日本晴图谱结果 | [09 检查输入](09_candidate_prioritization/v2/docs/inputs.md) → [第 61–66 步](09_candidate_prioritization/v2/docs/commands.md) | [候选分级](09_candidate_prioritization/v2/step64_integration/README.md)、[网络图与报告](09_candidate_prioritization/v2/step65_visualization/README.md)、[逐项验收](09_candidate_prioritization/v2/step66_review/README.md) |
+| 需要独立分发源码 | [第 07 步导出](00_environment/07_management.md#在新目录维护) → [第 53 步复检](05_tests/53_release.md) → [第 67 步检查](05_tests/67_integration.md) | 仅包含源码、说明、必要清单与小型测试输入的干净副本 |
 
-仅使用原版时，按[下载说明](QUICKSTART.md#找到项目)在新目录解压 `workflow_scenic_v4.0.0_source.zip`，进入 `workflow_scenic/`。也可检出 `v4.0.0` 标签，进入 `06_scenic/04_workflow_scenic_pixi/`。两种方式都应看到 `pixi.toml`、`pixi.lock`、`LICENSE.md` 和 `05_tests/53_release.md`。
+请在含 `pixi.toml` 的工作流根目录执行命令。每次只运行一项，确认退出码为 0 并通过对应复检再继续。已有输出时直接复检，重算请换新名称或新目录。第 54–55 步是原仓库的发布记录。第 56 步只供保留特定迁移目录的维护者使用。
 
-**如果 RAP–MSU 返回维护公告**，已有同版原件时按[离线方法](01_reference/docs/08_reference.md#离线导入)导入并单独复检。缺少该表时，可先完成第 52 步教学示例。
+## 版本与数据边界
 
-| 你想做什么 | 先做什么 | 完成后看哪里 |
-| --- | --- | --- |
-| 第一次使用，手头没有水稻数据 | [安装并运行模拟示例](QUICKSTART.md) | [25 条模拟候选的答案与练习](05_tests/validation/README.md) |
-| 自建 MSU7 数据库 | [准备 11 组原件](01_reference/README.md#正式建库所需的原件)，再做 [16–24](02_database/README.md) | 筛选版排名库、注释表、可用 TF 名单 |
-| 分析自己的数据 | [核对 Seurat 对象和四份参考表](03_expression/docs/25_single_cell.md#输入要求)，再做 [25–29](03_expression/README.md)、[30–34](04_network/README.md) | Loom、GRN、调控子和活性矩阵 |
-| 比较器官、细胞类型或 TF | [35–44 下游分析](06_downstream/README.md) | 目标基因、活性分布、RSS、CSI、相关性 |
-| 检查体外结合证据 | [补齐实验附件](01_reference/README.md#可选-dap-seq-证据)，再做 [45–51](07_validation/README.md) | 逐条证据、筛选名单、网页与图册 |
-| 核对图谱的样本来源、重复和排名 | [57 追溯细胞数](08_sample_audit/README.md) → [58 复核方差](08_sample_audit/step58/README.md) → [59 检查稳健性](08_sample_audit/step59/README.md) | [60 交叉表、8 张图及综合报告](08_sample_audit/step60/README.md) |
-| 交付给另一位用户 | [53 创建独立副本和复检](05_tests/53_release.md) | 可单独分发的源码，另存模拟结果 |
-
-每个命令只做一项工作。处理成功后单独复检，确认通过再继续。输出目录已存在时先检查结果，重做请换新目录。源码包不包含个人数据、真实表达矩阵、原始附件、正式排名库或已安装的软件。
+- [v4.0.0 原发布附件](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0)只包含第 01–53 步。[维护提交 5d7d36b](https://github.com/zhongpengliu/rice-singlecell-workflow/commit/5d7d36bb8d0a56f42b059c072ef7957acaa9df3b)已加入 08。要运行 09，先按[快速入门](QUICKSTART.md#找到项目)检查副本中是否有 `09_candidate_prioritization/v2/` 和第 67 步入口。
+- 08、09 的样本对应关系、部分规模检查和图注针对本批日本晴图谱。模拟练习不能代替正式数据。自有图谱需重审样本结构、标识与阈值。
+- [09 V2](09_candidate_prioritization/README.md)沿用第 02、03、04、06、07、08 模块的 27 份上游输入。09 内各步统一使用同一运行名。完整重算可从第 61 步另起新名字，避免混入其他批次的结果。
+- 若 RAP–MSU 下载站维护，已有同版原件时按[离线方法](01_reference/docs/08_reference.md#离线导入)导入并复检。缺少该表时仍可先跑第 52 步。正式 ctx 请用[第 32 步修正入口](04_network/docs/32_ctx.md)。
 
 ## 数据如何流转
 
 ```mermaid
 flowchart TD
-  A["00 · 01–07 安装和测试"] --> B["01 · 08、11、15 模型组"]
-  B --> C["02 · 16–24 构建排名库"]
-  D["已注释 Seurat 对象"] --> E["03 · 25–29 制作 Loom"]
-  C --> E
-  C --> F["04 · 30–34 网络与活性"]
-  E --> F
-  F --> G["06 · 35–44 下游分析"]
-  A --> H["01 · 09、10、12–14、15 重复序列"]
-  G -->|"第 42 步候选表"| I["07 · 45–51 结合验证及报告"]
+  A["00 · Pixi 环境"] --> B["01 · 参考原件"]
+  B --> C["02 · cisTarget 与 TF 名单"]
+  C --> D["03 · 表达与 metacell"]
+  S["已注释 Seurat 对象"] --> D
+  C --> E["04 · 网络与 AUCell"]
+  D --> E
+  E --> F["06 · 下游分析"]
+  B --> G["07 · DAP-seq 证据"]
+  C --> G
+  D --> G
+  E --> G
+  F --> G
+  D --> H["08 · 样本核查"]
+  E --> H
+  F --> H
+  L["作者对象、文库和 ARC 文件"] --> H
+  G --> I["09 · 候选分级与报告"]
+  H --> I
   C --> I
+  D --> I
   E --> I
   F --> I
-  H --> I
-  E --> K["08 · 57–60 样本与重复核查"]
-  F --> K
-  G --> K
-  L["作者对象、文库元数据与 ARC 矩阵"] --> K
-  A --> J["05 · 52 从模拟输入练习 45–51"]
+  A --> J["05 · 独立测试与模拟练习"]
 ```
 
-第 52 步在独立目录里生成输入，直接调用正式验证脚本。第 53 步检查发布副本。两步都不会改写正式网络。各步骤的文件依赖见[手册](WORKFLOW.md#步骤依赖)。
+07 和 08 可分别开展，09 需要两边的结果。第 52 步在独立的教学目录里复用正式脚本，不修改正式网络。每个模块的输入依赖详见[操作手册](WORKFLOW.md#步骤依赖)。
 
 ## 正式分析前请核对
 
@@ -67,9 +72,11 @@ flowchart TD
 
 详见[整合结果及适用范围](07_validation/docs/50_evidence_integration.md)和[分步测试范围](05_tests/README.md#本版复测范围)。模拟示例中的 4 条全条件稳健关系只用于验证程序。
 
+[候选分级与报告](09_candidate_prioritization/v2/step64_integration/README.md)保留 19,424 条关系。重点集合中 8 条满足全部 27 项表达设置，另有 6 条在加严达标的同一组中获两套 RSS 支持。其中 11 条有同层参考且未见强反向，10 条来自同一个 TF。第 63 步没有发现明确的整体表达富集。此清单仅用于安排查阅和后续研究。
+
 ## 引用与版本
 
-使用维护分支时请另记 `git rev-parse HEAD` 的提交号。环境版本仍为 `4.0.0`，仅凭它无法区分第 55 步的正式包与新增的样本核查代码。[第 56 步](05_tests/56_analysis.md)仅供已有两套迁移归档的维护者使用。
+使用 Git 副本时请同时记录 `git rev-parse HEAD`，使用独立包时记录完整文件名。项目环境版本仍是 `4.0.0`，只看版本号无法区分原附件和维护快照。第 56 步只供持有原归档的维护者使用。
 
 引用本工作流时请保留[作者与版本信息](CITATION.cff)，并按各步骤说明分别引用实际使用的算法、数据库和实验研究。外部软件和数据的使用与分发按各自的原始条款执行。
 

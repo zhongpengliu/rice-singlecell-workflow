@@ -20,11 +20,13 @@ bash 00_environment/07_new_version.sh workflow_scenic_check
 pixi run --locked --no-install --offline -e base python -I -B 05_tests/check_release.py ../workflow_scenic_check
 ```
 
-维护分支包含[第 56 步工具](56_analysis.md)和[第 57–60 步样本核查](../08_sample_audit/README.md)，共 307 个文件。预期末行为 `PASS  53  4.0.0  307 个文件。` 并提示可以安装。复检脚本按源码类型独立查找文件，逐份比较内容和执行权限，拒绝额外目录、符号链接和硬链接到原文件的副本。另查 Python 和 Bash 语法、文档的本地相对路径、引用版本以及四个环境的锁定记录。
+本次整合版包含[第 56 步工具](56_analysis.md)、[样本核查](../08_sample_audit/README.md)、[候选分析](../09_candidate_prioritization/README.md)和[发布前检查](67_integration.md)，共 368 个文件。预期末行为 `PASS  53  4.0.0  368 个文件。` 并提示可以安装。复检脚本按源码类型独立查找文件，逐份比较内容和执行权限，拒绝额外目录、符号链接和硬链接到原文件的副本。另查 Python 和 Bash 语法、文档的本地相对路径、引用版本以及四个环境的锁定记录。
 
 [v4.0.0 正式版](https://github.com/zhongpengliu/rice-singlecell-workflow/releases/tag/v4.0.0)的独立源码包与标签下的工作流子目录都包含 [LICENSE.md](../LICENSE.md)，共 245 个文件。此前的第 53 步独立源码包是 244 个文件。请用各自版本的脚本和清单复检。
 
 此项比较需要两份独立源码。它不检查外部网址、Markdown 页内锚点、R 运行结果或数据来源是否合法，也不会运行下游程序。安装后出现的 `.pixi/`、`tools/` 和结果目录不属于干净源码，请只对刚导出的副本做本项检查。
+
+进入干净的新目录，先运行[第 67 步源码检查](67_integration.md)，再安装。不要用 368 的计数复检旧 245 或 307 文件版。
 
 ## 在新目录验证安装
 
@@ -46,6 +48,8 @@ cd ../workflow_scenic_check
 | 25–34 表达与网络 | [核对 Seurat 输入](../03_expression/docs/25_single_cell.md#输入要求)后，分别复检计数、分组、过滤、Loom、TF、GRN、ctx、AUCell、成员 | 原始对象不在源码包中。31 的独立复检只重新拟合 3 个靶基因。重跑完整模型需单独安排[大内存作业](../RESOURCES.md#单项作业) |
 | 35–44 下游 | [按目标选步骤](../06_downstream/README.md)，保留方差模型的奇异与收敛标记，核对 TF 自身成员的去留 | 模拟练习不能证明真实批次设计或重复分组合理 |
 | 45–51 验证 | [逐项处理并复检](../07_validation/README.md)，对照逐边证据、背景、峰顶、参数组合、整合表和最终报告 | 仅核验已有体外结合数据支持，不确定体内因果作用。未覆盖的 TF 关系不计作阴性 |
+
+第 57–60 步需要另备图谱样本资料。第 61–66 步使用[同批 27 个输入](../09_candidate_prioritization/v2/docs/inputs.md)，另有模块内的逐项和跨版本复检。两部分都不依赖历史迁移目录。
 
 ### 如何判定复现范围
 

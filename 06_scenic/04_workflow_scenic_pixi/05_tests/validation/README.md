@@ -78,6 +78,8 @@ pixi run --locked --no-install --offline -e r Rscript --vanilla ../../../03_expr
 
 ## 45 · 从区间、峰顶到同板信号
 
+**先完成 52B。** 本节会读取 `03_expression/gene_filter/demo52/gene_filter.tsv`。后面第 47 步还要读 `03_expression/loom/demo52/expression.loom`。保持在 `05_tests/results/validation52/` 下操作。
+
 先按[正式说明](../../07_validation/docs/45_dap_validation.md)区分坐标约定。用已有脚本检查冷响应文件中起点的解释。旧脚本输出中的“当前 MSU7 原件”指当前目录下按该格式命名的参考文件。本练习只比对合成序列。
 
 ```bash

@@ -53,7 +53,12 @@ case "$step" in
     grn)
         # 创建模拟输入。沿用原流程的 GRNBoost2 多进程入口，测试只用 1 个 worker。
         "${env_cmd[@]}" python -I -B "$input/make_example.py" "$out"
-        "${env_cmd[@]}" arboreto_with_multiprocessing.py "$loom" "$input/tfs.txt" \
+        # 保持上游脚本和参数。显式 spawn，避免本机默认 fork 在计算完成后阻塞退出。
+        "${env_cmd[@]}" python -I -B -c '
+import multiprocessing, runpy, sys
+multiprocessing.set_start_method("spawn")
+runpy.run_path(sys.argv.pop(1), run_name="__main__")
+' "$bin/arboreto_with_multiprocessing.py" "$loom" "$input/tfs.txt" \
             --method grnboost2 --num_workers 1 --seed 1 --output "$out/grn.tsv"
         ;;
     ctx)

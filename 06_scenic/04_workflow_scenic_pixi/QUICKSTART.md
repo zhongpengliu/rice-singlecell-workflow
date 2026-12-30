@@ -6,7 +6,25 @@
 
 ## 找到项目
 
-**只选下面一种方法。** 要做样本核查，选维护分支。只做原第 01–53 步，可选 v4.0.0 独立包或标签。已经进入含 `pixi.toml` 的 v4.0.0 目录时，可直接[核对平台和文件](#核对平台和文件)。旧版及其结果请留在原处。
+**先核对版本。** 本页对应第 67 步整合候选。若只有第 52 步教学需要，以下版本均可使用。若需要完整的 00–09，请使用含 `09_candidate_prioritization/v2/` 的源码。原标签与原发布附件不会随分支更新。
+
+### 本次独立源码包
+
+已取得 `workflow_scenic_step67_candidate_source.zip` 时，在新的空目录依次执行。该包是发布前候选，不是 v4.0.0 原版附件。先确认当前目录下不存在 `workflow_scenic/`，防止混入旧文件。
+
+```bash
+unzip -n workflow_scenic_step67_candidate_source.zip
+```
+
+```bash
+cd workflow_scenic
+```
+
+```bash
+python3 -I -B 05_tests/check_public_source.py
+```
+
+看到 `PASS 67` 后跳到[核对平台和文件](#核对平台和文件)。这一步只对未安装过的源码目录执行。已有环境与输出时请看[先导出再核对](05_tests/67_integration.md#已安装或已经有结果)。
 
 ### 下载含样本核查的维护分支
 
@@ -28,6 +46,12 @@ git rev-parse HEAD
 
 ```bash
 ls 08_sample_audit/README.md 08_sample_audit/step60/README.md
+```
+
+若需要第 61–66 步，先核对以下文件。若分支仍停在第 60 步，它们不会存在。此时请使用已取得的第 67 步候选包，原分支仍可用于第 57–60 步。
+
+```bash
+ls 09_candidate_prioritization/v2/README.md 05_tests/check_public_source.py
 ```
 
 首次安装仍按下方四个环境逐项测试。准备正式分析时先查看[第 57 步输入表](08_sample_audit/README.md#准备第-57-步输入)。已保存的 v4.0.0 项目请保留在原处。不要把新分支直接覆盖到原目录。
@@ -198,3 +222,17 @@ bash 00_environment/07_status.sh
 4. 用同一批次的输入和运行名衔接各步。正式命令常以 `rice` 为例，练习用的 `demo52` 只在教学目录中使用。
 
 **确认软件和示例正常以后再提交正式计算。** 重跑示例时换新运行名，避免覆盖原有输出。安装或环境异常先看[维护说明](00_environment/07_management.md#遇到问题)。
+
+## 已有本批图谱结果时
+
+先看[第 57 步的来源材料](08_sample_audit/README.md#准备第-57-步输入)与[第 61–66 步的 27 份输入表](09_candidate_prioritization/v2/docs/inputs.md)。如果这些文件已经过验收，只做 09 时使用 `base`、`pyscenic`、`r` 和规定的系统绘图工具与字体，不要求重新建立数据库或重新计算 GRN。
+
+先确认当前终端能调用 `pixi`，在工作流目录执行这一条检查。
+
+```bash
+python3 -I -B 09_candidate_prioritization/v2/step66_review/scripts/check_inputs.py
+```
+
+确认 `PASS 66 inputs` 后，按[逐项命令](09_candidate_prioritization/v2/docs/commands.md)手动运行。若还没有上游表，按[步骤依赖](WORKFLOW.md#步骤依赖)补齐。原始单细胞对象、公开参考数据的原件、正式数据库和真实结果都不随本源码包分发。
+
+第 67 步的发布检查与目录对照见[整合说明](05_tests/67_integration.md)。

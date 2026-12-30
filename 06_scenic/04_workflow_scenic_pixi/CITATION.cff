@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this workflow and the original methods and data sources you used."
+message: "Please cite this workflow and the methods and data sources you used. Also record the Git commit or exact archive name for maintenance snapshots."
 title: "Rice SCENIC workflow for Nipponbare MSU7"
 type: software
 authors:
@@ -7,7 +7,7 @@ authors:
     website: "https://github.com/zhongpengliu"
 version: "4.0.0"
 repository-code: "https://github.com/zhongpengliu/rice-singlecell-workflow"
-abstract: "A Pixi-managed workflow for rice single-cell gene regulatory network analysis, promoter cisTarget construction, and assessment of candidate interactions with DAP-seq data."
+abstract: "A Pixi-managed workflow for rice single-cell gene regulatory network analysis, promoter cisTarget construction, DAP-seq evidence assessment, sample auditing, and candidate prioritization."
 keywords:
   - rice
   - single-cell RNA-seq

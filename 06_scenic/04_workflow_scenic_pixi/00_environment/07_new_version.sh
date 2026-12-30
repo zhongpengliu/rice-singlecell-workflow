@@ -1,17 +1,12 @@
 #!/usr/bin/env bash
 # 用法：bash 00_environment/07_new_version.sh workflow_scenic_v2
-# 在同级新目录准备独立源码。检查新目录的 README.md 和 pixi.lock 后再手动安装。
+# --list 只列公开文件。给出新目录名时复制到同级目录，完成后单独复检。
 set -euo pipefail
-if (( $# != 1 )) || [[ ! $1 =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]]; then
-    echo "请给出同级新目录名，例如 bash 00_environment/07_new_version.sh workflow_scenic_v2" >&2
+if (( $# != 1 )) || [[ $1 != --list && ! $1 =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]]; then
+    echo "用法  bash 00_environment/07_new_version.sh --list 或 新目录名" >&2
     exit 2
 fi
 cd -P "$(dirname "$0")/.."
-target="../$1"
-if [[ -e "$target" || -L "$target" ]]; then
-    echo "$target 已存在，请换新名称。原目录未改动。" >&2
-    exit 1
-fi
 
 # 只复制下列源码和模拟输入。以后扩充项目时，在这里补充需要带走的文件。
 files=(
@@ -121,9 +116,38 @@ files=(
     08_sample_audit/step60/scripts/{60d_cross.py,60e_report.py,check_cross.py}
     08_sample_audit/step60/scripts/{check_replicates.py,check_report.py,check_robustness.py}
     08_sample_audit/step60/scripts/{check_sources.py,inspect_figures.py,panel.py}
+    05_tests/{67_integration.md,check_public_source.py}
+    09_candidate_prioritization/{.gitignore,README.md}
+    09_candidate_prioritization/v2/{.gitignore,README.md,docs/{commands,inputs,layout}.md}
+    09_candidate_prioritization/v2/step61_ranking/{.gitignore,README.md,docs/61_rules.md}
+    09_candidate_prioritization/v2/step61_ranking/scripts/{61_prioritize.py,check_prioritization.R}
+    09_candidate_prioritization/v2/step62_expression_support/{.gitignore,README.md,docs/62_rules.md}
+    09_candidate_prioritization/v2/step62_expression_support/scripts/{62a_expression,62b_review}.py
+    09_candidate_prioritization/v2/step62_expression_support/scripts/{check_expression,check_review}.R
+    09_candidate_prioritization/v2/step63_robustness/{.gitignore,README.md,docs/63_rules.md}
+    09_candidate_prioritization/v2/step63_robustness/scripts/{63a_sensitivity,63b_match,63c_compare,63d_permute}.py
+    09_candidate_prioritization/v2/step63_robustness/scripts/{check_sensitivity.R,check_match.R,check_compare.R,check_permutation.py}
+    09_candidate_prioritization/v2/step64_integration/{.gitignore,README.md,docs/64_rules.md}
+    09_candidate_prioritization/v2/step64_integration/scripts/{64a_integrate,64b_grade}.py
+    09_candidate_prioritization/v2/step64_integration/scripts/{check_integration,check_grades}.R
+    09_candidate_prioritization/v2/step65_visualization/{.gitignore,README.md,docs/65_methods.md}
+    09_candidate_prioritization/v2/step65_visualization/scripts/{65a_selection,65b_evidence,65c_networks,65d_contexts,65e_report}.py
+    09_candidate_prioritization/v2/step65_visualization/scripts/{check_selection,check_evidence,check_networks,check_contexts,check_report}.py
+    09_candidate_prioritization/v2/step65_visualization/scripts/{graphics65.py,verify65.py,report65.html}
+    09_candidate_prioritization/v2/step66_review/{.gitignore,README.md}
+    09_candidate_prioritization/v2/step66_review/scripts/{check_inputs,check_module,compare_results,layout66}.py
 )
+if [[ $1 == --list ]]; then
+    printf '%s\n' "${files[@]}"
+    exit 0
+fi
+target="../$1"
+if [[ -e "$target" || -L "$target" ]]; then
+    echo "$target 已存在，请换新名称。原目录未改动。" >&2
+    exit 1
+fi
 for file in "${files[@]}"; do
-    if [[ ! -f "$file" || ! -r "$file" || -L "$file" ]]; then
+    if [[ ! -f "$file" || ! -r "$file" || -L "$file" || $(realpath -e -- "$file") != "$PWD/$file" ]]; then
         echo "请先检查源码文件 $file。新目录尚未创建。" >&2
         exit 1
     fi
